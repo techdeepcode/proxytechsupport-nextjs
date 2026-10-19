@@ -128,7 +128,10 @@
       "WebFetch(domain:www.cncf.io)",
       "WebFetch(domain:www.finops.org)",
       "WebFetch(domain:focus.finops.org)",
-      "WebFetch(domain:siliconangle.com)"
+      "WebFetch(domain:siliconangle.com)",
+      "Bash(ls app/blog/)",
+      "Bash(ls \"app/blog/[slug]\")",
+      "Bash(wait)"
     ]
   }
 }

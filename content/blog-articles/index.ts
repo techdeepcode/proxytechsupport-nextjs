@@ -179,6 +179,10 @@ import { meta as meta_interview_proxy_usa_proxy_job_support_2026 } from './inter
 import Article_devops_interview_proxy_usa_aws_kubernetes_2026 from './devops-interview-proxy-usa-aws-kubernetes-2026/Article';
 import { meta as meta_devops_interview_proxy_usa_aws_kubernetes_2026 } from './devops-interview-proxy-usa-aws-kubernetes-2026/meta';
 
+// ─── Amazon hiring guide: L4–L8 hiring bar + Bar Raiser authority article (Oct 2026; additive) ──
+import Article_how_to_get_hired_at_amazon_interview_loop_hiring_bar_2026 from './how-to-get-hired-at-amazon-interview-loop-hiring-bar-2026/Article';
+import { meta as meta_how_to_get_hired_at_amazon_interview_loop_hiring_bar_2026 } from './how-to-get-hired-at-amazon-interview-loop-hiring-bar-2026/meta';
+
 export const blogArticleEntries = [
   // ── AI Platform Engineering pillar (Sept 2026) ──
   { meta: meta_managing_production_ai_ml_cloud_platforms_2026, Article: Article_managing_production_ai_ml_cloud_platforms_2026 },
@@ -268,4 +272,6 @@ export const blogArticleEntries = [
   // ── USA Interview Proxy + Proxy Job Support authority guide (Oct 2026) ──
   { meta: meta_interview_proxy_usa_proxy_job_support_2026, Article: Article_interview_proxy_usa_proxy_job_support_2026 },
   { meta: meta_devops_interview_proxy_usa_aws_kubernetes_2026, Article: Article_devops_interview_proxy_usa_aws_kubernetes_2026 },
+  // ── Amazon hiring guide: L4–L8 hiring bar + Bar Raiser (Oct 2026) ──
+  { meta: meta_how_to_get_hired_at_amazon_interview_loop_hiring_bar_2026, Article: Article_how_to_get_hired_at_amazon_interview_loop_hiring_bar_2026 },
 ] as const;
