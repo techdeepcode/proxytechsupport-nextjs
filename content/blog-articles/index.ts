@@ -183,6 +183,10 @@ import { meta as meta_devops_interview_proxy_usa_aws_kubernetes_2026 } from './d
 import Article_how_to_get_hired_at_amazon_interview_loop_hiring_bar_2026 from './how-to-get-hired-at-amazon-interview-loop-hiring-bar-2026/Article';
 import { meta as meta_how_to_get_hired_at_amazon_interview_loop_hiring_bar_2026 } from './how-to-get-hired-at-amazon-interview-loop-hiring-bar-2026/meta';
 
+// ─── Apple hiring guide: ICT2–ICT6 hiring expectations authority article (Oct 2026; additive) ──
+import Article_how_to_get_hired_at_apple_interview_process_ict_levels_2026 from './how-to-get-hired-at-apple-interview-process-ict-levels-2026/Article';
+import { meta as meta_how_to_get_hired_at_apple_interview_process_ict_levels_2026 } from './how-to-get-hired-at-apple-interview-process-ict-levels-2026/meta';
+
 export const blogArticleEntries = [
   // ── AI Platform Engineering pillar (Sept 2026) ──
   { meta: meta_managing_production_ai_ml_cloud_platforms_2026, Article: Article_managing_production_ai_ml_cloud_platforms_2026 },
@@ -274,4 +278,6 @@ export const blogArticleEntries = [
   { meta: meta_devops_interview_proxy_usa_aws_kubernetes_2026, Article: Article_devops_interview_proxy_usa_aws_kubernetes_2026 },
   // ── Amazon hiring guide: L4–L8 hiring bar + Bar Raiser (Oct 2026) ──
   { meta: meta_how_to_get_hired_at_amazon_interview_loop_hiring_bar_2026, Article: Article_how_to_get_hired_at_amazon_interview_loop_hiring_bar_2026 },
+  // ── Apple hiring guide: ICT2–ICT6 hiring expectations (Oct 2026) ──
+  { meta: meta_how_to_get_hired_at_apple_interview_process_ict_levels_2026, Article: Article_how_to_get_hired_at_apple_interview_process_ict_levels_2026 },
 ] as const;
