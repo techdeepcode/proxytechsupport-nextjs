@@ -1,0 +1,452 @@
+<p>Two engineers apply for the same AI-flavoured role. One has eight years of solid backend experience, a strong GitHub, and a resume that lists every technology they have ever touched. The other has fewer years but has shipped one production feature that calls a large language model, can explain how they measured its quality, and has a profile written around that one outcome. The second engineer gets the interview. The first often does not even get a reply.</p>
+
+<p>This is the paradox of the 2026 job market. <strong>Demand for AI skills has never been higher, yet experienced engineers report that getting interviews has rarely felt harder.</strong> Both things are true at once, and understanding why is the difference between sending a hundred applications into silence and getting called back for the roles that actually pay more.</p>
+
+<p>This guide is written for working engineers &mdash; Python, Java and .NET developers, DevOps and SRE engineers, data engineers, cloud and QA professionals, and candidates already aiming at AI/ML roles. It covers what the verified 2026 hiring data really says, which AI skills employers evaluate and how, how to move into AI roles from where you are now, why strong candidates get filtered out, and a concrete 30/60/90-day plan to change that. You will get actionable guidance whether or not you ever contact us.</p>
+
+<div style="margin:1.75rem 0;padding:1.25rem 1.4rem;border:1px solid rgba(0,223,130,0.28);border-left:4px solid var(--pts-accent);border-radius:10px;background:rgba(0,223,130,0.05)">
+  <p style="margin:0 0 0.5rem;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:700;color:var(--pts-forest)">How to read this guide</p>
+  <p style="margin:0 0 0.5rem">Every statistic below names its source, period and geography, and links to the original report. Where a figure measures AI-native job titles (for example, &ldquo;AI/ML Engineer&rdquo; postings), that is stated explicitly and kept separate from figures that measure traditional tech postings which merely <em>require</em> some AI skill &mdash; they are different markets and mixing them is misleading.</p>
+  <p style="margin:0;font-size:0.82rem;color:var(--pts-text-subtle)">Salary and demand figures are market-wide medians for a stated period, not guarantees for any individual. No candidate outcomes, testimonials or hiring promises are invented anywhere in this article.</p>
+</div>
+
+<p style="font-size:0.9rem;color:var(--pts-text-subtle)"><em>Published 30 October 2026. Roughly a 20-minute read.</em></p>
+
+<hr>
+
+<h2 id="contents">What this guide covers</h2>
+<ul>
+  <li><a href="#stats">1. The verified 2026 AI hiring numbers &mdash; and what they actually mean</a></li>
+  <li><a href="#native-vs-enabled">2. AI-native roles vs AI-enabled roles: two different markets</a></li>
+  <li><a href="#roles">3. The AI roles companies are hiring for in 2026</a></li>
+  <li><a href="#transition">4. Moving into AI from where you are now (transition matrix)</a></li>
+  <li><a href="#skills">5. The real AI skills employers evaluate &mdash; with examples</a></li>
+  <li><a href="#salary">6. Salary and demand: what the data supports</a></li>
+  <li><a href="#no-interviews">7. Why experienced engineers stop getting interview calls</a></li>
+  <li><a href="#profile-engineering">8. Profile engineering and focused targeting</a></li>
+  <li><a href="#interviews">9. AI interview formats, example questions and preparation</a></li>
+  <li><a href="#roadmap">10. A 30/60/90-day transition roadmap</a></li>
+  <li><a href="#how-we-help">11. How Proxy Tech Support can help</a></li>
+  <li><a href="#faq">12. Frequently asked questions</a></li>
+  <li><a href="#sources">Sources</a></li>
+</ul>
+
+<hr>
+
+<h2 id="stats">1. The verified 2026 AI hiring numbers &mdash; and what they actually mean</h2>
+
+<p>The headline everyone repeats is that AI/ML job postings have &ldquo;more than doubled.&rdquo; That is broadly accurate, but the useful version is more precise. Here are the figures worth anchoring to, each with its source and period.</p>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0.85rem;margin:1.5rem 0">
+  <div style="padding:1.1rem 1.15rem;border:1px solid var(--pts-border);border-radius:12px;background:var(--pts-card-bg)">
+    <div style="font-size:1.9rem;font-weight:800;color:var(--pts-forest);line-height:1.1">173%</div>
+    <div style="font-size:0.82rem;color:var(--pts-text-subtle);margin-top:0.35rem">YoY growth in AI/ML job-title postings, Q1 2025&rarr;Q1 2026 (Dice 2026 Tech Jobs Report, U.S.)</div>
+  </div>
+  <div style="padding:1.1rem 1.15rem;border:1px solid var(--pts-border);border-radius:12px;background:var(--pts-card-bg)">
+    <div style="font-size:1.9rem;font-weight:800;color:var(--pts-forest);line-height:1.1">88%</div>
+    <div style="font-size:0.82rem;color:var(--pts-text-subtle);margin-top:0.35rem">YoY growth in AI/ML tech postings, Sept 2026 &mdash; ~5&times; the 17% for tech postings overall (Dice, U.S.)</div>
+  </div>
+  <div style="padding:1.1rem 1.15rem;border:1px solid var(--pts-border);border-radius:12px;background:var(--pts-card-bg)">
+    <div style="font-size:1.9rem;font-weight:800;color:var(--pts-forest);line-height:1.1">~65%</div>
+    <div style="font-size:0.82rem;color:var(--pts-text-subtle);margin-top:0.35rem">Approx. YoY growth in postings requiring AI literacy over the prior 12 months (LinkedIn)</div>
+  </div>
+  <div style="padding:1.1rem 1.15rem;border:1px solid var(--pts-border);border-radius:12px;background:var(--pts-card-bg)">
+    <div style="font-size:1.9rem;font-weight:800;color:var(--pts-forest);line-height:1.1">+22%</div>
+    <div style="font-size:0.82rem;color:var(--pts-text-subtle);margin-top:0.35rem">Median AI/ML salary vs the broader tech market, Jan&ndash;May 2026 (Dice, U.S.)</div>
+  </div>
+</div>
+
+<p>Read carefully, these numbers tell a consistent story. The <strong>173%</strong> figure, from Dice's 2026 Tech Jobs Report (data pulled in May 2026 from more than seven million U.S. tech postings), measures the growth in postings whose <em>job title</em> is an AI/ML role. That is the fastest-growing segment in the market &mdash; it nearly tripled in a year. The <strong>88%</strong> figure, from Dice's September 2026 report, measures AI/ML postings year over year in a single recent month and sits against roughly 17% growth for tech postings overall. Different windows, different definitions, same direction.</p>
+
+<p>The <strong>~65%</strong> LinkedIn figure measures something broader: postings that ask for AI <em>literacy</em>, not postings whose title is an AI role. This is the AI-enabled market &mdash; the backend, data and operations jobs that now expect you to use AI tools or build features on top of AI services. LinkedIn has also reported that members who list AI literacy skills are meaningfully more likely to be hired. Keep the two apart: the AI-native segment is growing explosively off a small base, while AI literacy is quietly becoming a baseline expectation across the whole field.</p>
+
+<p>And the <strong>+22%</strong> salary premium, again from Dice for January&ndash;May 2026, is a market-wide median for a specific period and the U.S. market. It is a strong signal that employers pay for AI capability &mdash; but it is not a promise about any individual offer, which still depends on your level, location and what you can demonstrably ship.</p>
+
+<p>The honest summary: the opportunity is real and it pays, but it rewards <em>demonstrated</em> AI capability far more than the word &ldquo;AI&rdquo; on a resume. For a complementary view of the wider market, see our <a href="/blog/usa-tech-job-market-2026-in-demand-skills-roles/">2026 USA tech job market guide</a>.</p>
+
+<hr>
+
+<h2 id="native-vs-enabled">2. AI-native roles vs AI-enabled roles: two different markets</h2>
+
+<p>The single most useful distinction for planning your move is this: there are <strong>AI-native roles</strong> and <strong>AI-enabled roles</strong>, and they hire differently.</p>
+
+<p>An <strong>AI-native role</strong> exists to build or operate AI systems. The job title is the AI job: AI Engineer, GenAI Engineer, Agentic AI Engineer, MLOps Engineer, AI Platform Engineer. If the AI disappeared, the role would disappear with it. These are the postings behind the 173% and 88% growth figures.</p>
+
+<p>An <strong>AI-enabled role</strong> is a traditional role that now expects AI capability. A backend engineer who adds a semantic-search feature, a data engineer who builds the pipeline feeding a RAG system, a QA engineer who tests an LLM-powered product, a DevOps engineer who runs GPU workloads &mdash; the core role is unchanged, but &ldquo;can work with AI&rdquo; has moved from a bonus to an expectation. This is the market behind LinkedIn's AI-literacy growth.</p>
+
+<p>Why this matters for you: the two markets reward different preparation. An AI-native role will probe how you design and evaluate an LLM system end to end. An AI-enabled role mostly wants proof that you can integrate AI responsibly into the systems you already build. Many engineers waste months studying deep-learning theory for jobs that never test it, or skip the applied fundamentals that AI-enabled employers actually screen for. Decide which market you are targeting first &mdash; your fastest route is usually an AI-enabled role that uses your existing strengths, then a lateral move into an AI-native role once you have shipped real AI systems.</p>
+
+<div style="margin:1.5rem 0;overflow-x:auto">
+<table style="width:100%;border-collapse:collapse;font-size:0.9rem;min-width:520px">
+  <thead>
+    <tr style="background:var(--pts-tech-header)">
+      <th style="text-align:left;padding:0.6rem 0.75rem;border:1px solid var(--pts-border)"></th>
+      <th style="text-align:left;padding:0.6rem 0.75rem;border:1px solid var(--pts-border)">AI-native role</th>
+      <th style="text-align:left;padding:0.6rem 0.75rem;border:1px solid var(--pts-border)">AI-enabled role</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding:0.6rem 0.75rem;border:1px solid var(--pts-border);font-weight:600">Example titles</td>
+      <td style="padding:0.6rem 0.75rem;border:1px solid var(--pts-border)">AI / GenAI / Agentic AI Engineer, MLOps, AI Platform Engineer</td>
+      <td style="padding:0.6rem 0.75rem;border:1px solid var(--pts-border)">Backend, Data, DevOps, QA, Cloud engineer (with AI responsibilities)</td>
+    </tr>
+    <tr>
+      <td style="padding:0.6rem 0.75rem;border:1px solid var(--pts-border);font-weight:600">What's tested</td>
+      <td style="padding:0.6rem 0.75rem;border:1px solid var(--pts-border)">End-to-end LLM/RAG/agent design, evaluation, production AI operations</td>
+      <td style="padding:0.6rem 0.75rem;border:1px solid var(--pts-border)">Your core discipline, plus safe, competent AI integration</td>
+    </tr>
+    <tr>
+      <td style="padding:0.6rem 0.75rem;border:1px solid var(--pts-border);font-weight:600">Fastest route in</td>
+      <td style="padding:0.6rem 0.75rem;border:1px solid var(--pts-border)">After shipping/operating real AI systems in an AI-enabled role</td>
+      <td style="padding:0.6rem 0.75rem;border:1px solid var(--pts-border)">Add one deployable AI feature to your existing strength now</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<hr>
+
+<h2 id="roles">3. The AI roles companies are hiring for in 2026</h2>
+
+<p>&ldquo;AI job&rdquo; is not one job. Below are the roles showing up most in 2026 postings, what each actually does, and who tends to transition into it well. Treat these as the shape of the market, not rigid definitions &mdash; titles blur between companies.</p>
+
+<h3>AI Engineer (applied / product AI)</h3>
+<p>Builds features on top of foundation models: prompting and structured output, RAG pipelines, tool/function calling, guardrails and evaluation. This is the largest and most accessible AI-native role, and most of it is software engineering, not research. Strong fit for backend and full-stack engineers.</p>
+
+<h3>GenAI Engineer</h3>
+<p>A near-synonym for AI Engineer at many companies, usually weighted toward text/image/multimodal generation products &mdash; chat assistants, content and code generation, document understanding. Emphasis on prompt and context design, latency, cost per request and output quality.</p>
+
+<h3>Agentic AI Engineer</h3>
+<p>Builds systems where an LLM plans and acts across multiple steps and tools, rather than answering a single prompt. Requires orchestration, state and memory, tool integration, and &mdash; critically in 2026 &mdash; reliability and security, because autonomous agents fail and can be manipulated in new ways. See our <a href="/agentic-ai-job-support/">agentic AI job support</a> overview for the production patterns here.</p>
+
+<h3>MLOps Engineer</h3>
+<p>Owns the lifecycle around models: training and inference pipelines, experiment tracking, a model registry, deployment, monitoring and rollback. The natural destination for DevOps and SRE engineers. Our <a href="/mlops-job-support/">MLOps job support</a> page covers the day-to-day scope.</p>
+
+<h3>AI Platform Engineer</h3>
+<p>Treats production AI as its own platform-engineering discipline: GPU infrastructure, model serving at scale, inference gateways, cost and reliability for AI workloads. For a deep treatment, see our pillar guide on <a href="/blog/managing-production-ai-ml-cloud-platforms-2026/">managing production AI/ML cloud platforms</a>.</p>
+
+<h3>AI Data Engineer</h3>
+<p>Builds the data foundation AI depends on: ingestion and cleaning, chunking and embedding pipelines, vector stores, feature pipelines and the retrieval layer that quietly determines whether a RAG system is good or useless. A direct extension of existing data-engineering work.</p>
+
+<h3>AI Security Engineer</h3>
+<p>Focuses on the new attack surface: prompt injection, data exfiltration through agents, model and supply-chain risks, and governance. A fast-growing specialization as agents gain real-world permissions. Our security funnel covers related ground in the <a href="/blog/securing-ai-agents-production-checklist-2026/">securing AI agents in production</a> checklist.</p>
+
+<h3>AI QA Engineer</h3>
+<p>Tests non-deterministic systems, which breaks classic pass/fail testing. Builds evaluation datasets, LLM-as-judge and regression suites for quality, and tests for safety and failure modes. A strong, under-served path for QA and automation engineers who learn evaluation.</p>
+
+<hr>
+
+<h2 id="transition">4. Moving into AI from where you are now</h2>
+
+<p>You are not starting from zero. The engineers who transition fastest are the ones who reframe their existing experience as directly relevant, then add a small, high-leverage AI layer on top &mdash; rather than trying to become a machine-learning researcher. The matrix below maps common starting points to a realistic target, the specific skills to add, and the angle that makes your background read as an advantage.</p>
+
+<div style="margin:1.5rem 0;overflow-x:auto">
+<table style="width:100%;border-collapse:collapse;font-size:0.88rem;min-width:640px">
+  <thead>
+    <tr style="background:var(--pts-tech-header)">
+      <th style="text-align:left;padding:0.6rem 0.7rem;border:1px solid var(--pts-border)">You are a&hellip;</th>
+      <th style="text-align:left;padding:0.6rem 0.7rem;border:1px solid var(--pts-border)">Natural AI target</th>
+      <th style="text-align:left;padding:0.6rem 0.7rem;border:1px solid var(--pts-border)">Skills to add</th>
+      <th style="text-align:left;padding:0.6rem 0.7rem;border:1px solid var(--pts-border)">Your edge</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding:0.55rem 0.7rem;border:1px solid var(--pts-border);font-weight:600">Java / .NET engineer</td>
+      <td style="padding:0.55rem 0.7rem;border:1px solid var(--pts-border)">AI / GenAI Engineer</td>
+      <td style="padding:0.55rem 0.7rem;border:1px solid var(--pts-border)">LLM APIs, RAG, structured output, evaluation; a vector store</td>
+      <td style="padding:0.55rem 0.7rem;border:1px solid var(--pts-border)">Enterprise APIs, concurrency, reliability, clean service design</td>
+    </tr>
+    <tr>
+      <td style="padding:0.55rem 0.7rem;border:1px solid var(--pts-border);font-weight:600">Python developer</td>
+      <td style="padding:0.55rem 0.7rem;border:1px solid var(--pts-border)">AI Engineer / Agentic AI Engineer</td>
+      <td style="padding:0.55rem 0.7rem;border:1px solid var(--pts-border)">LLM orchestration, agent frameworks, RAG, eval harnesses</td>
+      <td style="padding:0.55rem 0.7rem;border:1px solid var(--pts-border)">Shortest language gap; already fluent in the AI ecosystem's primary language</td>
+    </tr>
+    <tr>
+      <td style="padding:0.55rem 0.7rem;border:1px solid var(--pts-border);font-weight:600">DevOps engineer</td>
+      <td style="padding:0.55rem 0.7rem;border:1px solid var(--pts-border)">MLOps / AI Platform Engineer</td>
+      <td style="padding:0.55rem 0.7rem;border:1px solid var(--pts-border)">Model serving, GPU scheduling, model registry, AI observability</td>
+      <td style="padding:0.55rem 0.7rem;border:1px solid var(--pts-border)">CI/CD, IaC, containers and rollout safety already map onto model deployment</td>
+    </tr>
+    <tr>
+      <td style="padding:0.55rem 0.7rem;border:1px solid var(--pts-border);font-weight:600">SRE</td>
+      <td style="padding:0.55rem 0.7rem;border:1px solid var(--pts-border)">AI Platform / AI Reliability Engineer</td>
+      <td style="padding:0.55rem 0.7rem;border:1px solid var(--pts-border)">Inference latency/cost SLOs, GPU capacity, eval-based regression gates</td>
+      <td style="padding:0.55rem 0.7rem;border:1px solid var(--pts-border)">SLOs, incident response and capacity planning transfer almost directly</td>
+    </tr>
+    <tr>
+      <td style="padding:0.55rem 0.7rem;border:1px solid var(--pts-border);font-weight:600">Cloud engineer / architect</td>
+      <td style="padding:0.55rem 0.7rem;border:1px solid var(--pts-border)">AI Platform Engineer</td>
+      <td style="padding:0.55rem 0.7rem;border:1px solid var(--pts-border)">Managed AI services (Bedrock/Vertex/Azure AI), inference gateways, FinOps for AI</td>
+      <td style="padding:0.55rem 0.7rem;border:1px solid var(--pts-border)">Cost, networking and multi-service architecture are exactly what AI platforms need</td>
+    </tr>
+    <tr>
+      <td style="padding:0.55rem 0.7rem;border:1px solid var(--pts-border);font-weight:600">Data engineer</td>
+      <td style="padding:0.55rem 0.7rem;border:1px solid var(--pts-border)">AI Data Engineer</td>
+      <td style="padding:0.55rem 0.7rem;border:1px solid var(--pts-border)">Embeddings and chunking pipelines, vector databases, retrieval quality</td>
+      <td style="padding:0.55rem 0.7rem;border:1px solid var(--pts-border)">Pipelines, orchestration and data quality are the foundation RAG stands on</td>
+    </tr>
+    <tr>
+      <td style="padding:0.55rem 0.7rem;border:1px solid var(--pts-border);font-weight:600">QA / automation engineer</td>
+      <td style="padding:0.55rem 0.7rem;border:1px solid var(--pts-border)">AI QA Engineer</td>
+      <td style="padding:0.55rem 0.7rem;border:1px solid var(--pts-border)">Evaluation datasets, LLM-as-judge, non-deterministic test strategy</td>
+      <td style="padding:0.55rem 0.7rem;border:1px solid var(--pts-border)">Test design and quality mindset are exactly what LLM evaluation requires</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p>Three principles make any of these transitions credible to a hiring team:</p>
+<ol>
+  <li><strong>Ship one real thing.</strong> A single deployed project that calls a model, retrieves context and measures quality beats any number of tutorials. It gives you something concrete to be asked about.</li>
+  <li><strong>Reframe, don't erase.</strong> Your years of production experience are the reason you can operate AI systems safely. Lead with that, then show the AI layer you added.</li>
+  <li><strong>Target the adjacent role, not the dream role.</strong> A DevOps engineer is far more likely to land an MLOps role than a research scientist role &mdash; and MLOps pays well and opens the next door.</li>
+</ol>
+
+<p>If you want structured help mapping your specific background to a target role and stack, that is exactly what <a href="/usa-ai-era-job-support/">AI-era job support</a> and specialist mentoring are designed to do.</p>
+
+<hr>
+
+<h2 id="skills">5. The real AI skills employers evaluate &mdash; with examples</h2>
+
+<p>Job descriptions list buzzwords; interviews test whether you understand what the buzzwords actually require in production. Below are the skills that come up most, each with a grounded example of what &ldquo;knowing it&rdquo; really means. The goal is not to memorize APIs &mdash; it is to reason about systems.</p>
+
+<h3>Retrieval-augmented generation (RAG) and vector search</h3>
+<p>RAG is the most common applied-AI pattern in 2026, and most of its difficulty is in <em>retrieval</em>, not generation. You embed your documents, store the vectors, retrieve the most relevant chunks for a question, and pass them to the model as context. The naive version is a dozen lines:</p>
+
+<pre><code># Index: chunk -&gt; embed -&gt; store
+chunks = chunk_documents(docs, size=800, overlap=120)
+vectors = embed(chunks)                 # e.g. a sentence-embedding model
+store.upsert(ids, vectors, metadata=chunks)
+
+# Query: embed question -&gt; retrieve -&gt; ground the answer
+q_vec = embed([question])[0]
+hits = store.query(q_vec, top_k=5, filter={"tenant": tenant_id})
+context = "\n\n".join(h.text for h in hits)
+answer = llm(f"Answer using only this context:\n{context}\n\nQ: {question}")
+</code></pre>
+
+<p>What an interviewer actually probes is everything that makes this good: how you chose chunk size and overlap, why you added a metadata filter (tenant isolation, recency), when pure vector search fails and you need hybrid keyword + vector search with reranking, and how you stop the model from answering when retrieval returns nothing relevant. If you can explain why retrieval quality drifts in production, you are ahead of most candidates &mdash; our guides on <a href="/blog/why-rag-retrieval-quality-drops-in-production/">why RAG retrieval quality drops</a> and <a href="/blog/hybrid-search-vs-vector-search/">hybrid search vs vector search</a> cover exactly this ground.</p>
+
+<h3>LLM evaluation</h3>
+<p>&ldquo;It works&rdquo; is not a quality metric. The skill that separates serious AI engineers from prompt tinkerers is <strong>evaluation</strong>: a repeatable way to measure whether a change made the system better or worse. In practice that means a labelled test set and a scoring method &mdash; exact match where possible, and an LLM-as-judge with a rubric where the output is open-ended:</p>
+
+<pre><code>cases = load_eval_set("golden.jsonl")          # question + reference answer
+results = []
+for c in cases:
+    out = pipeline(c["question"])
+    score = judge(                              # rubric-based 1-5, or pass/fail
+        question=c["question"], answer=out, reference=c["reference"],
+        rubric="faithful to context, correct, no fabrication")
+    results.append({"id": c["id"], "score": score, "answer": out})
+
+print("pass rate:", mean(r["score"] &gt;= 4 for r in results))
+# Gate deploys on this number, not on a demo looking fine.
+</code></pre>
+
+<p>Being able to say &ldquo;I built an eval set, I gate releases on it, and here is how I handle judge bias&rdquo; is one of the strongest signals you can send. For QA and automation engineers, this is the entire basis of the AI QA role.</p>
+
+<h3>Agent orchestration</h3>
+<p>An agent is an LLM that plans, calls tools and loops until a task is done. The engineering challenge is not the prompt &mdash; it is control: bounding steps, handling tool failures, keeping state and memory, and preventing runaway loops or unsafe actions. Expect to discuss how you cap iterations, validate tool outputs before acting, and make the whole thing observable and reversible. Autonomous actions raise security questions too, which is why agent orchestration and AI security increasingly overlap.</p>
+
+<h3>Model serving and inference optimization</h3>
+<p>Serving a model is where MLOps and AI platform skills live. Interviewers want to know you understand that an inference service is not a normal web service: it is GPU-bound, latency is dominated by tokens generated, and cost scales with usage in ways a CRUD API never does. Concretely, that means batching requests, caching where safe, choosing the right serving stack (for example vLLM or a managed inference endpoint), and setting SLOs on time-to-first-token and tokens-per-second &mdash; not just request latency. If you have run production services, you already have most of the mental model; you are adding the AI-specific signals.</p>
+
+<h3>The fundamentals that make all of it real: CI/CD, observability, cost and security</h3>
+<p>This is where experienced engineers have a decisive edge, and where many &ldquo;AI-first&rdquo; candidates are weak:</p>
+<ul>
+  <li><strong>CI/CD for AI:</strong> prompts, models and retrieval configs are deployable artifacts. You need versioning, an evaluation gate in the pipeline, and a clean rollback unit when a model or prompt change regresses quality.</li>
+  <li><strong>Observability:</strong> traditional metrics plus AI-specific ones &mdash; token usage, cost per request, evaluation scores, hallucination/refusal rates, retrieval hit rate. You cannot operate what you cannot see.</li>
+  <li><strong>Cost optimization:</strong> AI workloads can quietly become the largest line on the cloud bill. Caching, right-sizing models (a smaller model that passes your evals beats a large one that is 10&times; the cost), and scale-to-zero for spiky traffic are real interview topics in 2026.</li>
+  <li><strong>Production security:</strong> prompt injection, data leakage through agents, and untrusted tool use are genuinely new risks. Demonstrating that you design for them &mdash; input/output validation, least privilege for agent tools, no secrets in context &mdash; is a differentiator.</li>
+</ul>
+
+<p>Notice the pattern: the AI-specific layer is real and learnable, but the thing that makes you <em>employable</em> is applying production discipline to it. That is precisely the experience you already have.</p>
+
+<hr>
+
+<h2 id="salary">6. Salary and demand: what the data supports</h2>
+
+<p>It is tempting to quote precise salary bands for each role, but honest figures for narrow role/level/geography slices are hard to verify and change quickly. So here is only what is well-sourced, stated at the level the source supports:</p>
+
+<ul>
+  <li>Dice reported that <strong>median AI/ML salaries were about 22% higher</strong> than the broader technology market for January&ndash;May 2026 in the U.S. This is a market-wide median for that window &mdash; a demand signal, not a per-offer promise.</li>
+  <li>Demand growth is steepest for <strong>AI-native titles</strong> (173% YoY to Q1 2026; 88% YoY in September 2026), while <strong>AI literacy</strong> is spreading across traditional roles (LinkedIn's ~65% growth in postings requiring it). The premium and the demand reinforce each other: scarce, demonstrable AI capability is what employers pay up for.</li>
+  <li>Geographically, Dice's September 2026 data showed AI and overall tech hiring growing across all of the top U.S. states for tech volume, and AI roles are actively hired across Canada as well. Remote-friendly hiring has widened access beyond a handful of metros &mdash; though you should always verify specifics for your target city and role, since openings change frequently.</li>
+</ul>
+
+<p>The practical takeaway is not &ldquo;AI pays X.&rdquo; It is that the market currently rewards <em>provable</em> AI capability with both more opportunities and a measurable pay premium &mdash; which is a strong reason to invest in a demonstrable project rather than another certificate.</p>
+
+<hr>
+
+<h2 id="no-interviews">7. Why experienced engineers stop getting interview calls</h2>
+
+<p>Here is the frustration almost every senior candidate describes: &ldquo;The market is booming, I have a decade of experience, and I cannot get a first-round interview.&rdquo; Dice's Q3 2026 hiring report named this directly &mdash; a <strong>&ldquo;great disconnect&rdquo;</strong> between real job growth and candidate frustration. Both halves are true. The jobs exist; getting <em>seen</em> for them is the problem. The usual causes:</p>
+
+<ol>
+  <li><strong>The applicant pool is enormous.</strong> A visible AI-adjacent posting can attract hundreds of applications within days. Screening is ruthless by necessity, and a profile that does not obviously match gets filtered before a human reads it.</li>
+  <li><strong>Resumes describe duties, not outcomes.</strong> &ldquo;Responsible for microservices&rdquo; tells a screener nothing. &ldquo;Cut p99 latency 40% by redesigning the caching layer&rdquo; tells them you ship results. Most experienced engineers under-sell exactly the evidence that would get them through.</li>
+  <li><strong>The profile isn't targeted.</strong> One generic resume sent to an AI Engineer role, an MLOps role and a backend role matches none of them well. Relevance, not breadth, is what surfaces you.</li>
+  <li><strong>No demonstrable AI signal.</strong> For AI roles specifically, a profile with zero evidence of having built or operated anything AI &mdash; even a small deployed project &mdash; is easy to pass over when other applicants have one.</li>
+  <li><strong>Applying later than everyone else.</strong> Roles fill from early applicants. Volume without speed or targeting rarely works.</li>
+</ol>
+
+<p>The important reframe: this is usually not a skills problem. Engineers with exactly the right skills get filtered out every day because their <em>positioning</em> doesn't match how screening works. The fix is rarely &ldquo;apply to more jobs&rdquo; &mdash; it is to fix targeting and evidence so each application actually lands.</p>
+
+<hr>
+
+<h2 id="profile-engineering">8. Profile engineering and focused targeting</h2>
+
+<p><strong>Profile engineering</strong> is the deliberate work of shaping how your experience is presented so that it matches a specific target role and survives both automated screening and a human skim. It is not fabrication &mdash; it is making genuine, relevant evidence impossible to miss. The core moves:</p>
+
+<ul>
+  <li><strong>Pick one target role per version.</strong> Build a resume and headline for &ldquo;AI/MLOps Engineer,&rdquo; not &ldquo;experienced engineer open to anything.&rdquo; Specificity is what ranks.</li>
+  <li><strong>Lead with outcomes.</strong> Every bullet should carry a result and, where possible, a number. Rewrite responsibilities as impact.</li>
+  <li><strong>Mirror the real vocabulary.</strong> Use the exact terms the target roles use &mdash; RAG, model serving, evaluation, observability, SLOs &mdash; where they are genuinely true of your work, so both keyword screens and humans recognize the match.</li>
+  <li><strong>Surface one AI artifact.</strong> A linked, deployed project &mdash; even small &mdash; converts &ldquo;claims AI skills&rdquo; into &ldquo;has shipped AI.&rdquo;</li>
+  <li><strong>Engineer the whole profile, not just the resume.</strong> LinkedIn headline, summary and skills matter because that is where recruiters search. Our guide on <a href="/blog/resume-linkedin-optimization-for-developers/">resume and LinkedIn optimization for developers</a> goes deep on this.</li>
+</ul>
+
+<div style="margin:1.75rem 0;padding:1.1rem 1.3rem;border:1px solid var(--pts-border);border-left:4px solid var(--pts-accent);border-radius:10px;background:rgba(0,223,130,0.04)">
+  <p style="margin:0 0 0.4rem;font-weight:700;color:var(--pts-text)">Getting seen is a solvable problem.</p>
+  <p style="margin:0;color:var(--pts-text-subtle);font-size:0.92rem">If applications keep disappearing into silence, our <a href="/get-interview-scheduled-usa/">Get Interview Scheduled</a> and Profile Engineering services focus specifically on targeting and positioning &mdash; turning a strong-but-invisible profile into one that actually surfaces for the right roles. No service can guarantee an offer, but far more interviews start with a profile built to be found.</p>
+</div>
+
+<hr>
+
+<h2 id="interviews">9. AI interview formats, example questions and preparation</h2>
+
+<p>Once you are getting interviews, the game changes. AI interviews reward reasoning about real systems and punish memorized definitions. The common formats:</p>
+
+<h3>Coding</h3>
+<p>Still standard, and still mostly classic data structures and problem solving. For applied AI roles it often shifts toward practical tasks &mdash; parse and structure model output, implement a retrieval or caching step, write a small eval harness &mdash; rather than competitive-programming puzzles. Prepare as you always would, but be ready for &ldquo;now make it production-safe.&rdquo;</p>
+
+<h3>LLM / RAG system design</h3>
+<p>The signature AI-native round. You will be asked to design something like &ldquo;a support assistant over our documentation&rdquo; and expected to reason through chunking and embeddings, retrieval and reranking, grounding and citations, evaluation, latency, cost and failure handling. There is no single right answer &mdash; they are testing whether you understand the trade-offs.</p>
+
+<h3>Evaluation and failure analysis</h3>
+<p>Increasingly common and heavily differentiating. &ldquo;Your RAG system started giving wrong answers this week &mdash; how do you find out why?&rdquo; Strong candidates separate retrieval failures from generation failures, reach for an eval set, and reason about what changed. Our <a href="/blog/llm-hallucination-root-cause-analysis/">LLM hallucination root-cause framework</a> is good preparation for exactly this.</p>
+
+<h3>Project deep-dive and behavioral</h3>
+<p>You explain something you actually built, and the interviewer drills into your decisions. This is where a real shipped project is worth more than any course. Our guides on <a href="/blog/how-to-explain-your-project-in-a-technical-interview/">explaining a project in a technical interview</a> and <a href="/blog/what-happens-in-senior-technical-interview/">what happens in a senior technical interview</a> cover the structure that survives deep follow-up questions.</p>
+
+<p><strong>Example questions worth rehearsing out loud:</strong></p>
+<ul>
+  <li>&ldquo;Walk me through how you'd build retrieval for a knowledge base with millions of documents and tight latency.&rdquo;</li>
+  <li>&ldquo;How would you know if a prompt change made the product better or worse?&rdquo;</li>
+  <li>&ldquo;Your agent sometimes loops or calls the wrong tool &mdash; how do you make it reliable?&rdquo;</li>
+  <li>&ldquo;An inference endpoint's p99 latency doubled overnight. How do you investigate?&rdquo;</li>
+  <li>&ldquo;How do you keep an LLM feature's cloud cost under control as traffic grows?&rdquo;</li>
+  <li>&ldquo;What could go wrong, security-wise, when an agent can call internal tools?&rdquo;</li>
+</ul>
+
+<p><strong>Preparation technique that works:</strong> for each answer, structure it as <em>problem &rarr; approach &rarr; trade-offs &rarr; how you'd measure success &rarr; how it fails</em>. Rehearse against follow-ups, not just the first question. The most reliable way to do this is a realistic mock with someone who interviews for the role &mdash; which is precisely what <a href="/ai-ml-proxy-interview-support/">AI/ML Proxy Interview Support</a> and <a href="/proxy-interview-support/">technical interview support</a> provide: role-matched rehearsal of coding, LLM/RAG system design and project deep-dives, so the real interview is not the first time you have answered these questions aloud.</p>
+
+<hr>
+
+<h2 id="roadmap">10. A 30/60/90-day transition roadmap</h2>
+
+<p>This is a realistic plan for an experienced engineer who already ships production software and wants to become interview-ready for AI-enabled and some AI-native roles. Deep research roles take far longer &mdash; but most hiring is not for those. Scale the pace to the hours you actually have.</p>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;margin:1.5rem 0">
+  <div style="padding:1.15rem 1.25rem;border:1px solid var(--pts-border);border-top:4px solid var(--pts-accent);border-radius:12px;background:var(--pts-card-bg)">
+    <div style="font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:700;color:var(--pts-forest);margin-bottom:0.5rem">Days 1&ndash;30 &mdash; Foundations &amp; ship</div>
+    <ul style="margin:0;padding-left:1.1rem;font-size:0.9rem">
+      <li>Learn LLM APIs: prompting, structured output, tool calling.</li>
+      <li>Build and deploy <strong>one</strong> small RAG app over your own data.</li>
+      <li>Add a basic eval set and measure quality &mdash; this is the differentiator.</li>
+      <li>Pick your target market: AI-enabled first, or AI-native.</li>
+    </ul>
+  </div>
+  <div style="padding:1.15rem 1.25rem;border:1px solid var(--pts-border);border-top:4px solid var(--pts-accent);border-radius:12px;background:var(--pts-card-bg)">
+    <div style="font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:700;color:var(--pts-forest);margin-bottom:0.5rem">Days 31&ndash;60 &mdash; Specialize &amp; position</div>
+    <ul style="margin:0;padding-left:1.1rem;font-size:0.9rem">
+      <li>Go deep on the path that fits you (MLOps, AI Engineer, AI Data, AI QA).</li>
+      <li>Add production depth: serving, observability, cost, or security.</li>
+      <li>Engineer your profile around one target role and the shipped project.</li>
+      <li>Build a shortlist of well-matched roles; stop applying blindly.</li>
+    </ul>
+  </div>
+  <div style="padding:1.15rem 1.25rem;border:1px solid var(--pts-border);border-top:4px solid var(--pts-accent);border-radius:12px;background:var(--pts-card-bg)">
+    <div style="font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:700;color:var(--pts-forest);margin-bottom:0.5rem">Days 61&ndash;90 &mdash; Interview &amp; apply</div>
+    <ul style="margin:0;padding-left:1.1rem;font-size:0.9rem">
+      <li>Rehearse coding, LLM/RAG design and your project deep-dive out loud.</li>
+      <li>Run mock interviews with role-specific follow-up questions.</li>
+      <li>Apply early and targeted; track and iterate on what gets responses.</li>
+      <li>Tighten your project and answers based on real interview feedback.</li>
+    </ul>
+  </div>
+</div>
+
+<p>The plan is deliberately front-loaded on <em>shipping</em> and <em>positioning</em>, because those two unlock interviews. Study without a deployed artifact, or skill without targeting, is the most common reason motivated engineers stall.</p>
+
+<hr>
+
+<h2 id="how-we-help">11. How Proxy Tech Support can help</h2>
+
+<p>Most of this guide is work you can do yourself, and you should. But the two hardest parts for experienced engineers &mdash; getting <em>seen</em> and performing under interview pressure in an unfamiliar AI format &mdash; are where focused support changes outcomes. Proxy Tech Support offers help matched to the specific problem, introduced here only where it maps to something above:</p>
+
+<ul>
+  <li><strong>Profile Engineering &amp; <a href="/get-interview-scheduled-usa/">Get Interview Scheduled</a></strong> &mdash; for the &ldquo;I'm qualified but invisible&rdquo; problem in section 7&ndash;8: targeting, positioning and surfacing your real evidence for the right roles.</li>
+  <li><strong><a href="/ai-ml-proxy-interview-support/">AI/ML Proxy Interview Support</a> and <a href="/proxy-interview-support/">Technical Interview Support</a></strong> &mdash; realistic, role-matched rehearsal of the coding, LLM/RAG system-design and project deep-dive rounds from section 9.</li>
+  <li><strong>Specialist mentoring &amp; <a href="/usa-ai-era-job-support/">AI-era job support</a></strong> &mdash; for mapping your background to an achievable target role and stack, as in the transition matrix.</li>
+  <li><strong>Ongoing <a href="/mlops-job-support/">MLOps</a> and <a href="/agentic-ai-job-support/">Agentic AI job support</a></strong> &mdash; real-time help with production AI work once you are in the role, within your employer's access and confidentiality rules.</li>
+</ul>
+
+<p>To be straightforward about what these are: they are preparation, positioning and assistance services. They help you present genuine experience well and perform at your real level. They do not promise guaranteed hiring outcomes, and they are not a substitute for building the skills this guide describes &mdash; they make your actual ability land.</p>
+
+<hr>
+
+<h2 id="faq">12. Frequently asked questions</h2>
+
+<h3>Are AI jobs really growing in 2026?</h3>
+<p>Yes. Dice's 2026 Tech Jobs Report found AI/ML job-title postings up 173% year over year from Q1 2025 to Q1 2026, and its September 2026 report found AI/ML tech postings up 88% year over year &mdash; roughly five times the pace of tech postings overall. LinkedIn has separately reported strong year-over-year growth in postings that ask for AI literacy. Growth is real, but it is concentrated in AI-native roles and in traditional roles that now expect some AI capability.</p>
+
+<h3>Which AI skills are most in demand for software engineers in 2026?</h3>
+<p>The highest-leverage skills cluster around applied generative AI and production operations: RAG and vector search, LLM evaluation, agent orchestration, model serving and inference optimization, plus the engineering fundamentals that make any of it reliable &mdash; CI/CD, observability, cost control and production security. You do not need a research background; most hiring is for engineers who can ship and operate AI systems.</p>
+
+<h3>Can I move into AI engineering without abandoning my existing background?</h3>
+<p>In most cases, yes &mdash; your background is an advantage. A Java or .NET engineer already understands APIs, concurrency and production systems; a DevOps or SRE engineer already understands deployment, observability and reliability. Moving into AI usually means adding a focused layer (LLM APIs, RAG, evaluation, model serving, GPU-aware operations) on top of skills you already have, rather than starting over.</p>
+
+<h3>What is the difference between an AI-native role and an AI-enabled role?</h3>
+<p>An AI-native role exists to build or operate AI systems &mdash; AI Engineer, GenAI Engineer, Agentic AI Engineer, MLOps Engineer and similar. An AI-enabled role is a traditional role (backend, DevOps, QA, data) that now expects you to use AI tools or ship features that call AI services. Both are growing, but they are different hiring markets with different expectations, so target your preparation deliberately.</p>
+
+<h3>Do AI/ML roles pay more than other tech jobs?</h3>
+<p>On the data available, yes. Dice reported that median AI/ML salaries were about 22% higher than the broader technology market for January&ndash;May 2026. Treat that as a market-wide median for a specific period and geography, not a guarantee for any individual role &mdash; actual compensation depends on level, location, company and your demonstrated ability to ship AI systems.</p>
+
+<h3>Why am I not getting interviews even with years of experience?</h3>
+<p>Several factors compound. Postings attract very large applicant pools, so resumes are filtered hard; many experienced engineers describe responsibilities rather than measurable outcomes; and a profile that does not clearly match the specific role rarely surfaces. Dice's Q3 2026 hiring report described a &ldquo;great disconnect&rdquo; between genuine job growth and candidate frustration. The fix is usually sharper targeting and a profile engineered around evidence, not more applications.</p>
+
+<h3>How do I transition from DevOps or SRE to MLOps or AI platform engineering?</h3>
+<p>Build on what you already operate. Add model serving (for example vLLM or a managed inference endpoint), GPU-aware scheduling on Kubernetes, an experiment-tracking and model-registry workflow, and AI-specific observability (latency, token cost, evaluation scores). Then reframe one existing project as an AI platform problem &mdash; reliability, rollout safety and cost per request for an inference service &mdash; so your experience reads as directly transferable.</p>
+
+<h3>What do AI interviews actually test?</h3>
+<p>Beyond coding, AI interviews commonly test applied LLM and RAG design, evaluation and failure analysis (how you measure quality and debug hallucination or retrieval drift), production concerns (latency, cost, safety, rollback) and your ability to explain real trade-offs from your own work. Memorized definitions rarely survive follow-up questions; reasoning about systems you have actually built does.</p>
+
+<h3>Can technical interview and job-search support help me prepare?</h3>
+<p>It can, when used legitimately. Proxy Tech Support offers Profile Engineering to sharpen how your experience is presented, technical and AI/ML Proxy Interview Support to rehearse realistic coding, system-design and project-deep-dive rounds, and ongoing Job Support for real production work. These are preparation and assistance services; they do not promise guaranteed hiring outcomes.</p>
+
+<h3>How long does it take to become employable in AI roles?</h3>
+<p>For an experienced engineer who already ships production software, a focused 30/60/90-day plan is realistic for becoming interview-ready for AI-enabled and some AI-native roles &mdash; roughly one month building fundamentals and a deployable project, one month deepening a specialization and targeting roles, and one month on interview rehearsal and applications. Deep research roles take much longer; most hiring is not for those.</p>
+
+<h3>Are AI jobs available in the USA and Canada specifically?</h3>
+<p>Yes. The Dice reports cover the U.S. market, where AI hiring grew across the top states, and AI roles are also actively hired across Canada. Proxy Tech Support works with candidates targeting USA and Canada roles, and remote-friendly hiring has widened access beyond a few metros. Verify specifics for your target city and role, since openings change frequently.</p>
+
+<h3>Where can I get AI/ML proxy interview support?</h3>
+<p>You can explore <a href="/ai-ml-proxy-interview-support/">AI/ML Proxy Interview Support</a> for role-focused preparation covering coding, LLM and RAG system design, project deep-dives and AI production questions tailored to your target role and level. It is interview preparation and assistance &mdash; not identity substitution or any guarantee of an offer.</p>
+
+<hr>
+
+<h2 id="sources">Sources</h2>
+<p style="font-size:0.9rem;color:var(--pts-text-subtle)">Figures were checked against the original reports for source, period and geography. Reports are point-in-time; hiring data changes frequently.</p>
+<ul style="font-size:0.9rem">
+  <li>Dice &mdash; <a href="https://www.dice.com/hiring/recruitment/reports/dice-tech-job-report" target="_blank" rel="noopener noreferrer">2026 Tech Jobs Report &amp; September 2026 Jobs Report</a> (173% YoY AI/ML job-title postings Q1 2025&rarr;Q1 2026; 88% YoY AI/ML postings Sept 2026 vs ~17% overall; +22% median AI/ML salary Jan&ndash;May 2026; U.S. data).</li>
+  <li>Dice &mdash; <a href="https://www.dice.com/hiring/recruitment/reports/the-great-disconnect-tech-job-growth-vs-candidate-frustration" target="_blank" rel="noopener noreferrer">The Great Disconnect: Q3 2026 Tech Hiring Report</a> (job growth vs candidate frustration).</li>
+  <li>Dice &mdash; <a href="https://www.dice.com/hiring/recruitment/reports/tech-hiring-myths-vs-reality" target="_blank" rel="noopener noreferrer">Tech Hiring Myths vs. Reality</a>.</li>
+  <li>LinkedIn Economic Graph &mdash; <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">2026 labor-market research</a> on year-over-year growth in postings requiring AI literacy and the hiring advantage for members listing AI skills.</li>
+  <li>World Economic Forum, citing LinkedIn &mdash; <a href="https://www.weforum.org/stories/jobs-and-the-future-of-work/ai-has-already-added-1-3-million-new-jobs-according-to-linkedin-data" target="_blank" rel="noopener noreferrer">AI has already added 1.3 million new jobs, according to LinkedIn data</a>.</li>
+</ul>
+
+<p style="font-size:0.85rem;color:var(--pts-text-subtle);margin-top:1.25rem"><em>This article is educational career guidance. It does not guarantee interviews, offers, salaries or hiring outcomes, and the statistics cited reflect the periods and markets stated in their source reports.</em></p>
