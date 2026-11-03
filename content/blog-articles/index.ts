@@ -191,6 +191,10 @@ import { meta as meta_how_to_get_hired_at_apple_interview_process_ict_levels_202
 import Article_ai_skills_better_tech_jobs_2026 from './ai-skills-better-tech-jobs-2026/Article';
 import { meta as meta_ai_skills_better_tech_jobs_2026 } from './ai-skills-better-tech-jobs-2026/meta';
 
+// ─── AI coding interviews + Interview Proxy USA authority article (Nov 2026; additive) ──
+import Article_ai_coding_interview_proxy_usa_2026 from './ai-coding-interview-proxy-usa-2026/Article';
+import { meta as meta_ai_coding_interview_proxy_usa_2026 } from './ai-coding-interview-proxy-usa-2026/meta';
+
 export const blogArticleEntries = [
   // ── AI Platform Engineering pillar (Sept 2026) ──
   { meta: meta_managing_production_ai_ml_cloud_platforms_2026, Article: Article_managing_production_ai_ml_cloud_platforms_2026 },
@@ -286,4 +290,6 @@ export const blogArticleEntries = [
   { meta: meta_how_to_get_hired_at_apple_interview_process_ict_levels_2026, Article: Article_how_to_get_hired_at_apple_interview_process_ict_levels_2026 },
   // ── AI skills & better tech jobs 2026 career guide (Oct 2026) ──
   { meta: meta_ai_skills_better_tech_jobs_2026, Article: Article_ai_skills_better_tech_jobs_2026 },
+  // ── AI coding interviews + Interview Proxy USA authority article (Nov 2026) ──
+  { meta: meta_ai_coding_interview_proxy_usa_2026, Article: Article_ai_coding_interview_proxy_usa_2026 },
 ] as const;
