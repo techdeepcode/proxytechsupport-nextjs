@@ -195,6 +195,12 @@ import { meta as meta_ai_skills_better_tech_jobs_2026 } from './ai-skills-better
 import Article_ai_coding_interview_proxy_usa_2026 from './ai-coding-interview-proxy-usa-2026/Article';
 import { meta as meta_ai_coding_interview_proxy_usa_2026 } from './ai-coding-interview-proxy-usa-2026/meta';
 
+// ─── Immediate interview leads + job-seeker lead-gen pair (Nov 11, 2026; additive) ──
+import Article_technical_interview_scheduled_november_2026_usa_uk_canada from './technical-interview-scheduled-november-2026-usa-uk-canada/Article';
+import { meta as meta_technical_interview_scheduled_november_2026_usa_uk_canada } from './technical-interview-scheduled-november-2026-usa-uk-canada/meta';
+import Article_applied_1000_jobs_no_interviews_it_resume_2026 from './applied-1000-jobs-no-interviews-it-resume-2026/Article';
+import { meta as meta_applied_1000_jobs_no_interviews_it_resume_2026 } from './applied-1000-jobs-no-interviews-it-resume-2026/meta';
+
 export const blogArticleEntries = [
   // ── AI Platform Engineering pillar (Sept 2026) ──
   { meta: meta_managing_production_ai_ml_cloud_platforms_2026, Article: Article_managing_production_ai_ml_cloud_platforms_2026 },
@@ -292,4 +298,7 @@ export const blogArticleEntries = [
   { meta: meta_ai_skills_better_tech_jobs_2026, Article: Article_ai_skills_better_tech_jobs_2026 },
   // ── AI coding interviews + Interview Proxy USA authority article (Nov 2026) ──
   { meta: meta_ai_coding_interview_proxy_usa_2026, Article: Article_ai_coding_interview_proxy_usa_2026 },
+  // ── Immediate interview leads + job-seeker lead-gen pair (Nov 11, 2026) ──
+  { meta: meta_technical_interview_scheduled_november_2026_usa_uk_canada, Article: Article_technical_interview_scheduled_november_2026_usa_uk_canada },
+  { meta: meta_applied_1000_jobs_no_interviews_it_resume_2026, Article: Article_applied_1000_jobs_no_interviews_it_resume_2026 },
 ] as const;
