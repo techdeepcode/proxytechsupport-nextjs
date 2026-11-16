@@ -5,6 +5,7 @@ import Footer from '@/components/Footer';
 import WhatsAppFloat from '@/components/WhatsAppFloat';
 import { WHATSAPP_ME_URL } from '@/lib/whatsapp';
 import { SITE_NAME, defaultOgImage } from '@/lib/site-seo';
+import SixCountryNav from '@/components/seo-expansion/SixCountryNav';
 
 export const metadata: Metadata = {
   title: 'Get IT Interview Scheduled for High-Paying Roles | Profile Engineering',
@@ -1173,6 +1174,22 @@ export default function GetInterviewScheduledPage() {
           </p>
         </div>
       </div>
+
+      {/* Additive six-country Profile Engineering navigation */}
+      <SixCountryNav
+        id="sx-gis-hub-countries"
+        eyebrow="Get Interview Scheduled by Country"
+        heading="Profile Engineering & Interview Scheduling Across Six Priority Countries"
+        lead="Pick your target market for a dedicated Get Interview Scheduled page with local hiring context, Profile Engineering guidance, and a structured WhatsApp enquiry."
+        entries={[
+          { name: 'USA', links: [{ label: 'Get Interview Scheduled — USA', href: '/get-interview-scheduled-usa/' }] },
+          { name: 'Canada', links: [{ label: 'Get Interview Scheduled — Canada', href: '/get-interview-scheduled-canada/' }] },
+          { name: 'UK', links: [{ label: 'Get Interview Scheduled — UK', href: '/get-interview-scheduled-uk/' }] },
+          { name: 'Germany', links: [{ label: 'Get Interview Scheduled — Germany', href: '/get-interview-scheduled-germany/' }] },
+          { name: 'Ireland', links: [{ label: 'Get Interview Scheduled — Ireland', href: '/get-interview-scheduled-ireland/' }] },
+          { name: 'Spain', links: [{ label: 'Get Interview Scheduled — Spain', href: '/get-interview-scheduled-spain/' }] },
+        ]}
+      />
 
       <Footer />
       <WhatsAppFloat />

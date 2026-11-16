@@ -5,6 +5,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import WhatsAppFloat from '@/components/WhatsAppFloat';
 import { landingPageMetadata } from '@/lib/site-seo';
+import SixCountryNav from '@/components/seo-expansion/SixCountryNav';
 
 export const metadata: Metadata = landingPageMetadata({
   title: 'Global IT Job Support & Proxy Interview Support Locations | Proxy Tech Support',
@@ -497,6 +498,47 @@ export default function LocationsPage() {
           </div>
         </div>
       </main>
+
+      {/* Additive six-country service directory (Interview Proxy / Get Scheduled / Job Support) */}
+      <SixCountryNav
+        id="sx-locations-six-countries"
+        eyebrow="Six Priority Countries"
+        heading="Explore IT Career Services by Country"
+        lead="For each priority market, jump directly to Interview Proxy, Get Interview Scheduled, and Job Support."
+        tone="white"
+        entries={[
+          { name: 'USA', links: [
+            { label: 'Interview Proxy', href: '/proxy-interview-usa/' },
+            { label: 'Get Interview Scheduled', href: '/get-interview-scheduled-usa/' },
+            { label: 'Job Support', href: '/job-support-usa/' },
+          ] },
+          { name: 'Canada', links: [
+            { label: 'Interview Proxy', href: '/proxy-interview-canada/' },
+            { label: 'Get Interview Scheduled', href: '/get-interview-scheduled-canada/' },
+            { label: 'Job Support', href: '/job-support-canada/' },
+          ] },
+          { name: 'UK', links: [
+            { label: 'Interview Proxy', href: '/proxy-interview-uk/' },
+            { label: 'Get Interview Scheduled', href: '/get-interview-scheduled-uk/' },
+            { label: 'Job Support', href: '/job-support-uk/' },
+          ] },
+          { name: 'Germany', links: [
+            { label: 'Interview Proxy', href: '/proxy-interview-germany/' },
+            { label: 'Get Interview Scheduled', href: '/get-interview-scheduled-germany/' },
+            { label: 'Job Support', href: '/job-support-germany/' },
+          ] },
+          { name: 'Ireland', links: [
+            { label: 'Interview Proxy Support', href: '/interview-proxy-support-ireland/' },
+            { label: 'Get Interview Scheduled', href: '/get-interview-scheduled-ireland/' },
+            { label: 'Job Support', href: '/job-support-ireland/' },
+          ] },
+          { name: 'Spain', links: [
+            { label: 'Interview Proxy', href: '/proxy-interview-spain/' },
+            { label: 'Get Interview Scheduled', href: '/get-interview-scheduled-spain/' },
+            { label: 'Job Support', href: '/job-support-spain/' },
+          ] },
+        ]}
+      />
 
       <Footer />
       <WhatsAppFloat />

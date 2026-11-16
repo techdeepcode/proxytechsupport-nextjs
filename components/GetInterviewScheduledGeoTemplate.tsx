@@ -4,6 +4,7 @@ import Breadcrumb from '@/components/Breadcrumb';
 import Footer from '@/components/Footer';
 import WhatsAppFloat from '@/components/WhatsAppFloat';
 import { WHATSAPP_ME_URL } from '@/lib/whatsapp';
+import GetInterviewScheduledSeoAddons from '@/components/seo-expansion/GetInterviewScheduledSeoAddons';
 
 /* ── Config interface ─────────────────────────────────────────────────────── */
 
@@ -725,6 +726,9 @@ export default function GetInterviewScheduledGeoTemplate({ config }: Props) {
           </p>
         </div>
       </div>
+
+      {/* Additive six-country Get Interview Scheduled expansion (null for other pages) */}
+      <GetInterviewScheduledSeoAddons slug={config.slug} />
 
       <Footer />
       <WhatsAppFloat />

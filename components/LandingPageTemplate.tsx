@@ -15,6 +15,7 @@ import { allKubernetesClusterPages, kubernetesCityBreadcrumbMap } from '@/data/k
 import { jobSupportLinks } from '@/data/navigation';
 import { WHATSAPP_ME_URL } from '@/lib/whatsapp';
 import USALegacyTrustBanner from '@/components/USALegacyTrustBanner';
+import LandingPageSeoAddons from '@/components/seo-expansion/LandingPageSeoAddons';
 
 // ─── Breadcrumb derivation ────────────────────────────────────────────────────
 
@@ -1022,6 +1023,9 @@ export default function LandingPageTemplate({ config }: Props) {
           </p>
         </div>
       </section>
+
+      {/* Additive six-country SEO & conversion expansion (null for other pages) */}
+      <LandingPageSeoAddons slug={config.slug} />
 
       <Footer />
       <WhatsAppFloat />
