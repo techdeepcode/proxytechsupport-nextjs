@@ -1,0 +1,171 @@
+<p>The agentic-AI interview you&rsquo;ll actually sit in Madrid or Barcelona is often more grounded than the ones you read about from US labs. Spanish startups and the Spanish engineering hubs of international companies are, for the most part, hiring people to <em>automate real work</em>: connect a few systems, let an agent handle a multi-step process, add a human checkpoint where it matters, ship it. So the interview tends to be a practical build-and-design conversation &mdash; &ldquo;here&rsquo;s a messy manual process, design the agent that automates it&rdquo; &mdash; rather than a theory exam. That is good news if you prepare for the right thing, which this guide helps you do.</p>
+
+<p>It&rsquo;s a technical interview guide for engineers targeting agentic-AI and automation roles in Spain, built around one practical scenario &mdash; an enterprise workflow-automation agent &mdash; with the Python, LangGraph, MCP, cloud, approval and error-handling detail a Spanish interview expects, plus the language and remote-work context that&rsquo;s genuinely relevant here. It shows where <a href="/proxy-interview-spain/">Interview Proxy Spain</a> preparation fits. For the job-search side &mdash; CVs and recruiter visibility &mdash; see the companion <a href="/blog/agentic-ai-jobs-spain-langgraph-cv-2026/">agentic-AI jobs in Spain</a> guide.</p>
+
+<div style="margin:1.75rem 0;padding:1.25rem 1.4rem;border:1px solid rgba(0,223,130,0.28);border-left:4px solid var(--pts-accent);border-radius:10px;background:rgba(0,223,130,0.05)">
+  <p style="margin:0 0 0.5rem;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:700;color:var(--pts-forest)">The Spanish emphasis</p>
+  <p style="margin:0;font-size:0.95rem">Spanish agentic interviews reward <strong>pragmatic, working automation</strong>: can you wire real systems together, handle the errors, add approval where it matters, and deploy it? Show you can make it <em>work reliably</em>, not just impressively. <a href="/proxy-interview-spain/">Interview Proxy Spain</a> rehearses this, in English or coordinated for Spanish-language rounds.</p>
+</div>
+
+<p style="font-size:0.9rem;color:var(--pts-text-subtle)"><em>Published 17 November 2026. Roughly a 11-minute read.</em></p>
+
+<hr>
+
+<h2 id="contents">What this guide covers</h2>
+<ul>
+  <li><a href="#why">Why Spanish agentic interviews are automation-first</a></li>
+  <li><a href="#prompt">The scenario, as a Spanish interviewer asks it</a></li>
+  <li><a href="#design">Step 1 &mdash; decompose the workflow</a></li>
+  <li><a href="#build">Step 2 &mdash; Python + LangGraph orchestration</a></li>
+  <li><a href="#tools">Step 3 &mdash; MCP tools and cloud APIs</a></li>
+  <li><a href="#errors">Step 4 &mdash; error handling, retries and approval</a></li>
+  <li><a href="#deploy">Step 5 &mdash; deployment and operation</a></li>
+  <li><a href="#language">Language, remote work and scheduling in Spain</a></li>
+  <li><a href="#prep">How Interview Proxy Spain preparation works</a></li>
+  <li><a href="#faq">Frequently asked questions</a></li>
+</ul>
+
+<hr>
+
+<h2 id="why">Why Spanish agentic interviews are automation-first</h2>
+
+<p>Spain&rsquo;s tech economy is a strong mix of homegrown startups, a large and growing presence of international companies running engineering and shared-service centres, and a healthy consultancy and digital-transformation sector. Across that mix, the dominant agentic-AI use case is <em>automation of business processes</em> &mdash; invoice handling, customer-request triage, data reconciliation, internal operations &mdash; rather than training frontier models. The interview reflects the work: it tests whether you can take a real, somewhat messy process and build an agent that handles it end-to-end and keeps running when inputs are imperfect.</p>
+
+<p>That means the instincts being probed are practical ones: <strong>decomposition</strong> (break the process into steps an agent can reliably do), <strong>integration</strong> (connect to the systems involved), <strong>robustness</strong> (handle the errors and edge cases real processes throw), <strong>human checkpoints</strong> (where must a person stay in the loop?), and <strong>shipping</strong> (how does this run in production?). A candidate who can walk a working automation end-to-end, including the unglamorous error handling, reads as someone who can do the job on day one. The same practical mindset runs through our <a href="/mcp-server-ai-job-support/">MCP server engineering</a> and <a href="/langchain-langgraph-interview-support/">LangChain / LangGraph interview</a> tracks.</p>
+
+<hr>
+
+<h2 id="prompt">The scenario, as a Spanish interviewer asks it</h2>
+
+<div style="margin:1.5rem 0;padding:1.1rem 1.3rem;border:1px solid rgba(0,0,0,0.12);border-left:4px solid var(--pts-forest);border-radius:10px;background:rgba(0,0,0,0.02)">
+  <p style="margin:0;font-size:0.95rem"><strong>Prompt.</strong> &ldquo;Suppliers email us invoices in different formats. Today a team keys them into our ERP by hand and chases mismatches. Design an agent that automates this: read the incoming invoice, extract the fields, match it to the purchase order, flag discrepancies, and &mdash; if everything matches within tolerance &mdash; post it; otherwise route it to a human. It needs to handle thousands a month and not fall over on a weird PDF. Walk me through building it.&rdquo;</p>
+</div>
+
+<p>The strong candidate doesn&rsquo;t jump to &ldquo;I&rsquo;ll use GPT to read the invoice.&rdquo; They ask the practical questions: What formats, and how varied? What&rsquo;s the matching tolerance? What&rsquo;s the cost of a wrong auto-post versus a false flag? What systems does it touch (email, ERP, PO database)? Who handles the exceptions? Those questions show you&rsquo;ve automated a real process before and know that the edge cases, not the happy path, are where these projects live or die.</p>
+
+<hr>
+
+<h2 id="design">Step 1 &mdash; decompose the workflow</h2>
+
+<p>Lead with decomposition, because it&rsquo;s where you show you think in reliable units rather than one big magic prompt. Break the invoice process into discrete, testable steps:</p>
+
+<table>
+  <thead>
+    <tr><th>Step</th><th>What it does</th><th>Reliability note</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Ingest</strong></td><td>Pick up the email + attachment, normalise to a working format</td><td>Deterministic; no LLM needed &mdash; don&rsquo;t use a model where plain code is better.</td></tr>
+    <tr><td><strong>Extract</strong></td><td>Pull invoice fields (supplier, PO ref, line items, totals)</td><td>LLM/vision does the fuzzy reading; output a <em>structured, validated</em> schema.</td></tr>
+    <tr><td><strong>Match</strong></td><td>Find the PO, compare line items and totals within tolerance</td><td>Mostly deterministic logic; the agent reasons only about genuine ambiguity.</td></tr>
+    <tr><td><strong>Decide</strong></td><td>Within tolerance &rarr; post; otherwise &rarr; flag with reasons</td><td>Explicit rules; the model explains discrepancies, policy decides the action.</td></tr>
+    <tr><td><strong>Act / route</strong></td><td>Post to ERP, or create a human exception task</td><td>The write step &mdash; idempotent, logged, bounded.</td></tr>
+  </tbody>
+</table>
+
+<p>The point to make aloud: <em>&ldquo;I use the model only for the genuinely fuzzy parts &mdash; reading messy documents, explaining a mismatch &mdash; and keep the deterministic parts deterministic.&rdquo;</em> Spanish interviewers reward this because it&rsquo;s how robust automation is actually built; over-using the LLM is a common junior mistake.</p>
+
+<hr>
+
+<h2 id="build">Step 2 &mdash; Python + LangGraph orchestration</h2>
+
+<p>Now connect the steps as a stateful graph. Python is the lingua franca here, and LangGraph fits because the workflow has branches (match vs flag), a human exception path, and state worth persisting:</p>
+
+<pre><code>class InvoiceState(TypedDict):
+    raw: bytes
+    fields: InvoiceFields | None      # validated schema, not free text
+    po_match: MatchResult | None
+    status: Literal["ingested","extracted","matched","posted","flagged","failed"]
+    attempts: int
+
+graph.add_node("extract", extract_fields)
+graph.add_node("match", match_po)
+graph.add_node("decide", decide_action)
+graph.add_node("post", post_to_erp)
+graph.add_node("flag", create_exception_task)
+graph.add_conditional_edges("decide", lambda s: "post" if s.within_tolerance else "flag")
+app = graph.compile(checkpointer=durable_store)   # resumable across thousands/month</code></pre>
+
+<p>Emphasise two things: the extraction output is a <strong>validated structured schema</strong> (so downstream steps work on clean data, not raw model text), and the state is <strong>checkpointed</strong> so a batch of thousands can survive restarts and you can resume a stuck invoice rather than reprocess everything. That&rsquo;s the difference between a demo and something operations will trust.</p>
+
+<hr>
+
+<h2 id="tools">Step 3 &mdash; MCP tools and cloud APIs</h2>
+
+<p>The agent touches email, a PO database and the ERP. Frame these as tools with clean contracts &mdash; and MCP is a natural fit for exposing them as standardised servers the agent calls, each enforcing its own access rules. Cover:</p>
+<ul>
+  <li><strong>Read vs write tools</strong> separated: reading the PO is low-risk; posting to the ERP is the sensitive write, narrowly permissioned and idempotent (keyed by invoice id so a retry can&rsquo;t double-post).</li>
+  <li><strong>Cloud model access</strong> &mdash; the extraction model runs on a cloud platform (e.g. AWS Bedrock or Azure AI); mention you&rsquo;d pick based on the company&rsquo;s existing cloud and data-residency needs (EU data residency genuinely matters for Spanish/EU clients).</li>
+  <li><strong>Low-code where it fits</strong> &mdash; if the shop uses Microsoft Copilot Studio for citizen-developer automations, note honestly where a low-code agent is appropriate and where you&rsquo;d drop to code for control. Knowing the trade-off is a plus.</li>
+  <li><strong>Resilient integrations</strong> &mdash; timeouts, retries with backoff, and clear failure behaviour on every external call.</li>
+</ul>
+
+<div style="margin:1.75rem 0;padding:1.1rem 1.3rem;border:1px dashed rgba(0,223,130,0.4);border-radius:10px;background:rgba(0,223,130,0.04)">
+  <p style="margin:0;font-size:0.95rem"><strong>Interview in Spain coming up?</strong> A <a href="/proxy-interview-spain/">Live Interview Proxy</a> mock with an engineer who builds automation agents will rehearse this build end-to-end &mdash; in English or coordinated for a Spanish-language round. See <a href="/ai-ml-interview-proxy-support-europe/">AI/ML Interview Proxy (Europe)</a>.</p>
+</div>
+
+<hr>
+
+<h2 id="errors">Step 4 &mdash; error handling, retries and approval</h2>
+
+<p>This is the section that wins a Spanish automation interview, because it&rsquo;s the part the interviewer knows separates people who&rsquo;ve shipped from people who&rsquo;ve demoed. Walk the realistic failures:</p>
+
+<ul>
+  <li><strong>Unreadable or malformed document</strong> &mdash; the extractor can&rsquo;t produce a valid schema; don&rsquo;t guess. Route to a human exception task with the raw document attached.</li>
+  <li><strong>Low-confidence extraction</strong> &mdash; carry a confidence signal; below a threshold, flag for human verification rather than auto-posting.</li>
+  <li><strong>External system down</strong> (ERP or PO DB) &mdash; retry with backoff; after N attempts, park the invoice (checkpointed) and alert, never silently drop.</li>
+  <li><strong>Ambiguous match</strong> &mdash; the agent explains the discrepancy and routes to a human; it does not invent a resolution.</li>
+  <li><strong>Duplicate invoice</strong> &mdash; idempotency and a dedupe check prevent double-posting the same invoice twice.</li>
+</ul>
+
+<p>And the approval seam: anything outside tolerance, or any auto-post above a value threshold, pauses for a human &mdash; the LangGraph graph routes to the exception path, and the human&rsquo;s decision is recorded. State the principle: <em>&ldquo;The automation handles the clean majority and escalates the messy minority &mdash; it never forces a decision it isn&rsquo;t sure about.&rdquo;</em> That framing reassures an interviewer that your agent won&rsquo;t create expensive mistakes at volume.</p>
+
+<hr>
+
+<h2 id="deploy">Step 5 &mdash; deployment and operation</h2>
+
+<p>Finish with how it runs, briefly but concretely: an async, queue-based worker (not a request-response endpoint) so a backlog of invoices is processed with backpressure; observability on throughput, exception rate, extraction confidence and cost per invoice; alerting when the exception rate spikes (a sign the extractor is drifting or a supplier changed format); and a straightforward deploy (containerised, on the company&rsquo;s existing cloud). Mentioning cost per invoice and the exception-rate metric signals you think about automation as something that has to keep paying for itself in production &mdash; exactly the mindset behind <a href="/agentic-ai-rag-mlops-job-support-usa/">production agentic engineering</a>.</p>
+
+<hr>
+
+<h2 id="language">Language, remote work and scheduling in Spain</h2>
+
+<p>A few genuinely relevant practicalities for Spain-based interviews:</p>
+<ul>
+  <li><strong>Interview language varies.</strong> Domestic startups and companies may run part of the interview in Spanish; many international hubs and remote-first employers interview in English. Clarify early &mdash; it changes how you prepare. English is widely used in Spanish tech, but don&rsquo;t assume.</li>
+  <li><strong>Remote and hybrid are common,</strong> both for Spain-based roles and for Spanish engineers joining international teams &mdash; so time-zone coordination (CET) and clear asynchronous communication are part of the fit.</li>
+  <li><strong>Scheduling</strong> tends to run over video across a few rounds; a practical build/design round like the one above is common, sometimes as a take-home plus a walkthrough.</li>
+</ul>
+<p><a href="/proxy-interview-spain/">Interview Proxy Spain</a> preparation is coordinated to the language your interview will actually use and to CET scheduling.</p>
+
+<hr>
+
+<h2 id="prep">How Interview Proxy Spain preparation works</h2>
+
+<p>The automation build-and-design format is very rehearsable, and that&rsquo;s the point: <a href="/proxy-interview-spain/">Interview Proxy Spain</a> runs mock build rounds with an engineer who ships automation agents, who&rsquo;ll push on the error handling, approval and deployment detail the way a Spanish interviewer does, and review how you explain your own projects &mdash; in English or coordinated for a Spanish-language round. It is coaching and preparation; you answer for yourself in the real interview.</p>
+
+<p>Typical engagement: share the role, stack, format and language; get a map of the likely rounds; a diagnostic to find where you&rsquo;re exposed (usually error handling and deployment); then round-specific mocks timed to CET and your interview date. Once hired, <a href="/agentic-ai-job-support/">agentic-AI job support</a> helps with delivery; if getting the interview is the problem, <a href="/get-interview-scheduled-spain/">Get Interview Scheduled Spain</a> addresses discovery.</p>
+
+<div style="margin:1.75rem 0;padding:1.4rem 1.5rem;border:1px solid rgba(0,223,130,0.3);border-left:4px solid var(--pts-accent);border-radius:12px;background:rgba(0,223,130,0.06)">
+  <p style="margin:0 0 0.6rem;font-weight:700;color:var(--pts-forest);font-size:1.05rem">Have an agentic-AI interview in Spain scheduled?</p>
+  <p style="margin:0 0 0.8rem;font-size:0.95rem">Tell us the country, the role, the stack (Python, LangGraph, MCP, Bedrock, Copilot Studio&hellip;), the interview round, the language and your date, time and time zone. We&rsquo;ll match you with an engineer who builds automation agents and rehearse the exact format.</p>
+  <p style="margin:0;font-size:0.95rem"><strong><a href="/proxy-interview-spain/">&rarr; Book Interview Proxy Spain preparation</a></strong> &nbsp;·&nbsp; <a href="/ai-ml-interview-proxy-support-europe/">AI/ML Interview Proxy Europe</a> &nbsp;·&nbsp; <a href="/agentic-ai-interview-proxy-support/">Agentic AI Interview Proxy</a></p>
+</div>
+
+<hr>
+
+<h2 id="faq">Frequently asked questions</h2>
+
+<h3>What do agentic-AI interviews in Spain focus on?</h3>
+<p>Practical workflow automation: orchestrating steps with Python and LangGraph, calling cloud APIs and tools (often via MCP), adding human approval, handling errors and retries, and deploying to production. Pragmatic working automation over frontier research.</p>
+
+<h3>Do I interview in Spanish or English?</h3>
+<p>It varies &mdash; domestic companies may use Spanish; international hubs and remote-first employers often use English. Clarify early. Preparation can be delivered in the language your interview will use.</p>
+
+<h3>Which technologies should I prepare?</h3>
+<p>Python/FastAPI, LangGraph, MCP, a cloud platform (AWS Bedrock or Azure AI), Copilot Studio for low-code scenarios in some enterprises, RAG, and production basics (error handling, retries, deployment).</p>
+
+<h3>How does Interview Proxy Spain preparation work?</h3>
+<p>You share the role, stack, format and language; an engineer who builds automation agents maps the rounds, runs mock build sessions in your stack, reviews how you explain your projects, and closes gaps. You still perform in the real interview yourself.</p>
+
+<h3>Is it available remotely, including Madrid and Barcelona?</h3>
+<p>Yes &mdash; remote over video/screen share, aligned to CET, in English or coordinated for Spanish-language rounds, covering Madrid, Barcelona, Valencia and remote-first employers. No legitimate service guarantees an offer.</p>

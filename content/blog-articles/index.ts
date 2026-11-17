@@ -201,6 +201,28 @@ import { meta as meta_technical_interview_scheduled_november_2026_usa_uk_canada 
 import Article_applied_1000_jobs_no_interviews_it_resume_2026 from './applied-1000-jobs-no-interviews-it-resume-2026/Article';
 import { meta as meta_applied_1000_jobs_no_interviews_it_resume_2026 } from './applied-1000-jobs-no-interviews-it-resume-2026/meta';
 
+// ── Agentic AI five-country cluster: Interview Proxy + Job Hunting (Nov 2026) ──
+import Article_agentic_ai_interview_proxy_usa_2026 from './agentic-ai-interview-proxy-usa-2026/Article';
+import { meta as meta_agentic_ai_interview_proxy_usa_2026 } from './agentic-ai-interview-proxy-usa-2026/meta';
+import Article_agentic_ai_engineer_jobs_no_interviews_usa_2026 from './agentic-ai-engineer-jobs-no-interviews-usa-2026/Article';
+import { meta as meta_agentic_ai_engineer_jobs_no_interviews_usa_2026 } from './agentic-ai-engineer-jobs-no-interviews-usa-2026/meta';
+import Article_agentic_ai_interview_proxy_canada_2026 from './agentic-ai-interview-proxy-canada-2026/Article';
+import { meta as meta_agentic_ai_interview_proxy_canada_2026 } from './agentic-ai-interview-proxy-canada-2026/meta';
+import Article_agentic_ai_jobs_canada_resume_interviews_2026 from './agentic-ai-jobs-canada-resume-interviews-2026/Article';
+import { meta as meta_agentic_ai_jobs_canada_resume_interviews_2026 } from './agentic-ai-jobs-canada-resume-interviews-2026/meta';
+import Article_agentic_ai_interview_proxy_uk_2026 from './agentic-ai-interview-proxy-uk-2026/Article';
+import { meta as meta_agentic_ai_interview_proxy_uk_2026 } from './agentic-ai-interview-proxy-uk-2026/meta';
+import Article_agentic_ai_jobs_uk_cv_recruiters_2026 from './agentic-ai-jobs-uk-cv-recruiters-2026/Article';
+import { meta as meta_agentic_ai_jobs_uk_cv_recruiters_2026 } from './agentic-ai-jobs-uk-cv-recruiters-2026/meta';
+import Article_agentic_ai_interview_proxy_spain_2026 from './agentic-ai-interview-proxy-spain-2026/Article';
+import { meta as meta_agentic_ai_interview_proxy_spain_2026 } from './agentic-ai-interview-proxy-spain-2026/meta';
+import Article_agentic_ai_jobs_spain_langgraph_cv_2026 from './agentic-ai-jobs-spain-langgraph-cv-2026/Article';
+import { meta as meta_agentic_ai_jobs_spain_langgraph_cv_2026 } from './agentic-ai-jobs-spain-langgraph-cv-2026/meta';
+import Article_agentic_ai_interview_proxy_germany_sap_joule_2026 from './agentic-ai-interview-proxy-germany-sap-joule-2026/Article';
+import { meta as meta_agentic_ai_interview_proxy_germany_sap_joule_2026 } from './agentic-ai-interview-proxy-germany-sap-joule-2026/meta';
+import Article_agentic_ai_jobs_germany_sap_ai_cv_2026 from './agentic-ai-jobs-germany-sap-ai-cv-2026/Article';
+import { meta as meta_agentic_ai_jobs_germany_sap_ai_cv_2026 } from './agentic-ai-jobs-germany-sap-ai-cv-2026/meta';
+
 export const blogArticleEntries = [
   // ── AI Platform Engineering pillar (Sept 2026) ──
   { meta: meta_managing_production_ai_ml_cloud_platforms_2026, Article: Article_managing_production_ai_ml_cloud_platforms_2026 },
@@ -301,4 +323,15 @@ export const blogArticleEntries = [
   // ── Immediate interview leads + job-seeker lead-gen pair (Nov 11, 2026) ──
   { meta: meta_technical_interview_scheduled_november_2026_usa_uk_canada, Article: Article_technical_interview_scheduled_november_2026_usa_uk_canada },
   { meta: meta_applied_1000_jobs_no_interviews_it_resume_2026, Article: Article_applied_1000_jobs_no_interviews_it_resume_2026 },
+  // ── Agentic AI five-country cluster: Interview Proxy + Job Hunting (Nov 2026) ──
+  { meta: meta_agentic_ai_interview_proxy_usa_2026, Article: Article_agentic_ai_interview_proxy_usa_2026 },
+  { meta: meta_agentic_ai_engineer_jobs_no_interviews_usa_2026, Article: Article_agentic_ai_engineer_jobs_no_interviews_usa_2026 },
+  { meta: meta_agentic_ai_interview_proxy_canada_2026, Article: Article_agentic_ai_interview_proxy_canada_2026 },
+  { meta: meta_agentic_ai_jobs_canada_resume_interviews_2026, Article: Article_agentic_ai_jobs_canada_resume_interviews_2026 },
+  { meta: meta_agentic_ai_interview_proxy_uk_2026, Article: Article_agentic_ai_interview_proxy_uk_2026 },
+  { meta: meta_agentic_ai_jobs_uk_cv_recruiters_2026, Article: Article_agentic_ai_jobs_uk_cv_recruiters_2026 },
+  { meta: meta_agentic_ai_interview_proxy_spain_2026, Article: Article_agentic_ai_interview_proxy_spain_2026 },
+  { meta: meta_agentic_ai_jobs_spain_langgraph_cv_2026, Article: Article_agentic_ai_jobs_spain_langgraph_cv_2026 },
+  { meta: meta_agentic_ai_interview_proxy_germany_sap_joule_2026, Article: Article_agentic_ai_interview_proxy_germany_sap_joule_2026 },
+  { meta: meta_agentic_ai_jobs_germany_sap_ai_cv_2026, Article: Article_agentic_ai_jobs_germany_sap_ai_cv_2026 },
 ] as const;

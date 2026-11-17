@@ -1,0 +1,171 @@
+<p>Here is a pattern we see constantly in the US market right now. An engineer with real, hands-on agent experience &mdash; they&rsquo;ve wired up LangGraph, shipped something that calls tools, debugged a RAG pipeline that drifted &mdash; applies to forty agentic-AI roles over two months and hears almost nothing. No take-home, no recruiter screen, often not even a rejection. Meanwhile the same roles are supposedly &ldquo;impossible to fill.&rdquo; The contradiction is real, and it is almost never because the engineer isn&rsquo;t good enough. It is because their <em>profile</em> is being read as something it isn&rsquo;t.</p>
+
+<p>This guide is about that specific gap for agentic-AI applicants in the United States: why strong engineers get filtered out before a human reads the resume, and how to fix the signal without inventing a single thing. It pairs with our broader, cross-market analysis of <a href="/blog/applied-1000-jobs-no-interviews-it-resume-2026/">why IT resumes get ignored in 2026</a> &mdash; read that for the general ATS mechanics; this one is specifically about the agentic-AI engineer problem, which has its own failure mode.</p>
+
+<div style="margin:1.75rem 0;padding:1.25rem 1.4rem;border:1px solid rgba(0,223,130,0.28);border-left:4px solid var(--pts-accent);border-radius:10px;background:rgba(0,223,130,0.05)">
+  <p style="margin:0 0 0.5rem;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:700;color:var(--pts-forest)">The core diagnosis</p>
+  <p style="margin:0;font-size:0.95rem">In a market full of &ldquo;I used GPT to build a chatbot&rdquo; profiles, US recruiters screen hard for the difference between <strong>someone who called an LLM API</strong> and <strong>someone who operated an agent in production</strong>. Most rejected candidates have done the second but written the first. <a href="/ai-engineer-profile-positioning/">Profile Engineering</a> closes that gap with your real work; it never fabricates it.</p>
+</div>
+
+<p style="font-size:0.9rem;color:var(--pts-text-subtle)"><em>Published 17 November 2026. Roughly a 12-minute read.</em></p>
+
+<hr>
+
+<h2 id="contents">What this guide covers</h2>
+<ul>
+  <li><a href="#wrapper">The &ldquo;LLM wrapper&rdquo; perception problem</a></li>
+  <li><a href="#screen">What a US recruiter&rsquo;s 8-second scan is actually looking for</a></li>
+  <li><a href="#translate">Translating real work into production signal (honestly)</a></li>
+  <li><a href="#before-after">Before / after: the same project, re-signalled</a></li>
+  <li><a href="#linkedin">LinkedIn: the recruiter-facing half</a></li>
+  <li><a href="#targeting">Targeting: why fewer, sharper applications win</a></li>
+  <li><a href="#plan">A 14-day diagnostic and action plan</a></li>
+  <li><a href="#services">Profile Engineering vs Profile Marketing vs Get Interview Scheduled</a></li>
+  <li><a href="#faq">Frequently asked questions</a></li>
+</ul>
+
+<hr>
+
+<h2 id="wrapper">The &ldquo;LLM wrapper&rdquo; perception problem</h2>
+
+<p>The agentic-AI hiring market has a signalling crisis that didn&rsquo;t exist two years ago. When every bootcamp grad and every pivoting developer can legitimately say &ldquo;I built an AI agent,&rdquo; the phrase stops carrying information. A US recruiter screening forty applicants for one Agentic AI Engineer opening cannot tell, from &ldquo;Built an AI agent using LangChain and OpenAI,&rdquo; whether you shipped a toy over a weekend or ran a fleet of agents handling thousands of tasks a day. So they use proxies &mdash; and if your resume only gives them the weekend-toy vocabulary, you get sorted with the weekend toys.</p>
+
+<p>The engineers who get filtered out unfairly almost always share one habit: <strong>they list technologies instead of describing engineering.</strong> &ldquo;LangGraph, MCP, RAG, vector databases, AWS Bedrock&rdquo; is a skills list a beginner can copy from a job posting. What a beginner <em>cannot</em> fake is the texture of production: how you bounded an agent&rsquo;s autonomy, what you did when a tool call failed halfway, how you knew the agent was actually correct and not just plausible, what it cost to run. That texture is the signal. Most rejected senior candidates have it &mdash; they just left it off the page because it felt like &ldquo;just the normal job.&rdquo;</p>
+
+<hr>
+
+<h2 id="screen">What a US recruiter&rsquo;s 8-second scan is actually looking for</h2>
+
+<p>Before a hiring engineer ever sees your resume, two filters run: an ATS keyword match and a human recruiter&rsquo;s fast scan. For agentic-AI roles in 2026 they are triangulating on four things. Give them all four explicitly and you clear both filters.</p>
+
+<table>
+  <thead>
+    <tr><th>What they screen for</th><th>Weak signal (filtered)</th><th>Strong signal (shortlisted)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Production, not demo</strong></td><td>&ldquo;Built an AI chatbot&rdquo;</td><td>&ldquo;Ran agents handling ~3k support tasks/day, async, with escalation to humans&rdquo;</td></tr>
+    <tr><td><strong>Control &amp; safety</strong></td><td>&ldquo;Integrated tools&rdquo;</td><td>&ldquo;Scoped each agent&rsquo;s tools to least privilege; enforced authorization at the tool boundary&rdquo;</td></tr>
+    <tr><td><strong>Evaluation</strong></td><td>(absent)</td><td>&ldquo;Built an eval set + online verifier; caught regressions before deploy&rdquo;</td></tr>
+    <tr><td><strong>Measured outcome</strong></td><td>&ldquo;Improved efficiency&rdquo;</td><td>&ldquo;Cut average handling time X%; held cost to ~$Y per task&rdquo;</td></tr>
+  </tbody>
+</table>
+
+<p>Notice none of these require a bigger job than you had. They require <em>describing the job you had precisely.</em> The strong-signal column is not a more impressive candidate &mdash; it is the same candidate who wrote down the engineering instead of the tool names. That is the entire thesis of <a href="/ai-engineer-profile-positioning/">AI engineer profile positioning</a>: your experience is probably sufficient; its representation is what&rsquo;s costing you the interview.</p>
+
+<hr>
+
+<h2 id="translate">Translating real work into production signal (honestly)</h2>
+
+<p>This is the heart of it, and the ethical line matters: the goal is to <em>surface</em> engineering you actually did, never to invent it. Work through your real projects and extract the four signals above. For each agent or AI feature you&rsquo;ve touched, answer these on paper &mdash; the answers become your bullet points:</p>
+
+<ul>
+  <li><strong>Autonomy &amp; bounds:</strong> What was the agent allowed to decide or do on its own? What couldn&rsquo;t it do without a human? (This shows judgment.)</li>
+  <li><strong>Tools &amp; authorization:</strong> What systems did it touch, and how did you stop it from doing something dangerous? Even &ldquo;read-only, scoped to one dataset&rdquo; is a strong, honest signal.</li>
+  <li><strong>State &amp; reliability:</strong> Did it run multi-step? What happened when a step failed? Did you persist state, retry safely, escalate?</li>
+  <li><strong>Evaluation:</strong> How did you know it worked? Even a small curated test set or a manual review process counts &mdash; most applicants write nothing here, so anything real stands out.</li>
+  <li><strong>Outcome:</strong> What changed because it existed? Use only numbers you can defend in an interview.</li>
+</ul>
+
+<p>If your honest answer to some of these is &ldquo;it was a prototype,&rdquo; that is fine &mdash; say prototype, and show the engineering thinking around it. Interviewers respect a precisely-described prototype far more than a vaguely-described &ldquo;production system&rdquo; that falls apart under one follow-up question. Precision is credibility.</p>
+
+<hr>
+
+<h2 id="before-after">Before / after: the same project, re-signalled</h2>
+
+<p>An illustrative example &mdash; the <em>same</em> real work, written two ways. (This is a constructed example to show the technique, not a real candidate&rsquo;s history.)</p>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.5rem 0">
+  <div style="padding:1rem 1.2rem;border:1px solid rgba(255,120,120,0.35);border-radius:10px;background:rgba(255,120,120,0.06)">
+    <p style="margin:0 0 0.5rem;font-weight:700;color:#d35454">Before (filtered)</p>
+    <p style="margin:0;font-size:0.9rem">&ldquo;Built an AI agent using LangChain, OpenAI and a vector database to answer internal questions. Integrated several tools and APIs. Improved team productivity.&rdquo;</p>
+  </div>
+  <div style="padding:1rem 1.2rem;border:1px solid rgba(0,223,130,0.3);border-radius:10px;background:rgba(0,223,130,0.05)">
+    <p style="margin:0 0 0.5rem;font-weight:700;color:var(--pts-forest)">After (shortlisted)</p>
+    <p style="margin:0;font-size:0.9rem">&ldquo;Designed a retrieval agent for internal ops: read-only tools scoped per team, a verifier step that checked answers against cited sources before responding, and a curated 120-case eval set gating each change. Handled ~500 queries/day; reduced repeat questions to the platform team by a measurable margin at a predictable per-query cost.&rdquo;</p>
+  </div>
+</div>
+
+<p>The &ldquo;after&rdquo; invents nothing &mdash; same stack, same project &mdash; but it speaks the language of the four screens: scoped tools (control), verifier + eval set (evaluation), volume and cost (production, measured outcome). That is what moves a resume from the reject pile to the recruiter&rsquo;s shortlist. Doing this across a whole resume is the work of <a href="/ai-ml-candidate-marketing-usa/">AI/ML candidate marketing</a> and Profile Engineering.</p>
+
+<div style="margin:1.75rem 0;padding:1.1rem 1.3rem;border:1px dashed rgba(0,223,130,0.4);border-radius:10px;background:rgba(0,223,130,0.04)">
+  <p style="margin:0;font-size:0.95rem"><strong>Stuck translating your own work?</strong> It is genuinely hard to see your own experience clearly. <a href="/get-interview-scheduled-usa/">Get Interview Scheduled USA</a> starts with a profile review that pulls these signals out of what you&rsquo;ve actually done &mdash; no fabrication, just precise reframing.</p>
+</div>
+
+<hr>
+
+<h2 id="linkedin">LinkedIn: the recruiter-facing half</h2>
+
+<p>In the US, a large share of agentic-AI roles are filled through recruiter sourcing on LinkedIn before the posting ever gets your application. That means LinkedIn is not a copy of your resume &mdash; it is a separate, search-driven surface, and it needs to be engineered for how recruiters actually search.</p>
+
+<ul>
+  <li><strong>Headline carries keywords, not a slogan.</strong> &ldquo;Agentic AI Engineer | LangGraph, MCP, production RAG | AWS Bedrock&rdquo; is findable. &ldquo;Passionate about AI&rdquo; is not.</li>
+  <li><strong>The About section states the four signals in prose</strong> &mdash; what you build, how you bound and evaluate it, what scale you&rsquo;ve operated at. Recruiters read the first two lines; lead with the strongest.</li>
+  <li><strong>Skills and the open-to-work signal</strong> are literal search filters. If &ldquo;LangGraph&rdquo; or &ldquo;Forward Deployed Engineer&rdquo; isn&rsquo;t on your profile, you don&rsquo;t appear in the recruiter&rsquo;s search for it.</li>
+  <li><strong>Consistency with the resume matters</strong> &mdash; the same real projects, same numbers, so nothing contradicts under scrutiny.</li>
+</ul>
+
+<p>This recruiter-facing distribution is <a href="/ai-ml-candidate-marketing-usa/">Profile Marketing</a>: making a well-engineered profile actually <em>seen</em> by the people sourcing these roles, rather than sitting on a perfect-but-invisible document.</p>
+
+<hr>
+
+<h2 id="targeting">Targeting: why fewer, sharper applications win</h2>
+
+<p>The &ldquo;applied to 1,000 jobs&rdquo; approach fails worst for agentic-AI roles, because the field is specialized and the signal you need is specific. Blasting a generic AI resume at every posting trains the market to ignore you. A tighter strategy converts far better:</p>
+
+<ul>
+  <li><strong>Pick one or two role families</strong> &mdash; e.g. Agentic AI Engineer and AI Platform Engineer, or Forward Deployed Engineer &mdash; and tune the profile to them, rather than being a generic &ldquo;AI/ML&rdquo; everything.</li>
+  <li><strong>Mirror the job description&rsquo;s language</strong> for each cluster. If the posting says &ldquo;agent evaluation&rdquo; and &ldquo;tool use,&rdquo; those exact phrases should appear where they&rsquo;re true of your work.</li>
+  <li><strong>Apply early and with a short, specific note</strong> to the recruiter naming the one thing that makes you a fit. Volume late loses to precision early.</li>
+  <li><strong>Separate the three failure points:</strong> getting found, getting the interview, passing it. This article is about the first two; for the interview itself, our <a href="/blog/agentic-ai-interview-proxy-usa-2026/">USA agentic-AI interview guide</a> covers the system-design round in depth.</li>
+</ul>
+
+<hr>
+
+<h2 id="plan">A 14-day diagnostic and action plan</h2>
+
+<ol>
+  <li><strong>Days 1&ndash;2 &mdash; Extract.</strong> For every AI/agent project, write out the five honest answers (autonomy, tools, state/reliability, evaluation, outcome). This is your raw material.</li>
+  <li><strong>Days 3&ndash;5 &mdash; Rewrite the resume</strong> around the four screens. Replace every tech-list bullet with an engineering bullet. Cut anything you can&rsquo;t defend in a follow-up.</li>
+  <li><strong>Days 6&ndash;7 &mdash; Rebuild LinkedIn</strong> as a search surface: headline keywords, About prose, skills, open-to-work filters aligned to your two target role families.</li>
+  <li><strong>Days 8&ndash;10 &mdash; Targeted applications.</strong> 10&ndash;15 carefully chosen roles, each with a tuned summary line and a short recruiter note.</li>
+  <li><strong>Days 11&ndash;14 &mdash; Measure and adjust.</strong> Track response rate. No responses after a dozen sharp applications usually means the profile still reads as demo-level &mdash; that&rsquo;s the point to get an outside review.</li>
+</ol>
+
+<hr>
+
+<h2 id="services">Profile Engineering vs Profile Marketing vs Get Interview Scheduled</h2>
+
+<p>These three services address three different failure points, and it&rsquo;s worth being precise about which you need:</p>
+
+<ul>
+  <li><strong><a href="/ai-engineer-profile-positioning/">Profile Engineering</a></strong> fixes the <em>content</em>: how your real agentic-AI work is framed so ATS filters and human reviewers recognize production-grade engineering. Use it when you&rsquo;re qualified but not getting responses.</li>
+  <li><strong>Profile Marketing</strong> fixes <em>distribution</em>: getting the engineered profile in front of the right US recruiters and hiring managers through targeted outreach. Use it when your profile is strong but invisible.</li>
+  <li><strong><a href="/get-interview-scheduled-usa/">Get Interview Scheduled USA</a></strong> combines both into an outcome: converting discovery into booked interviews. Use it when you want the end-to-end problem handled.</li>
+</ul>
+
+<p>None of them invents experience, and none can guarantee interviews or offers &mdash; be wary of anyone who promises that. What they do is make genuine skill <em>legible</em> and <em>visible</em> in a crowded US market. Once interviews start landing, the <a href="/blog/agentic-ai-interview-proxy-usa-2026/">Interview Proxy USA</a> track and <a href="/agentic-ai-job-support/">agentic-AI job support</a> help you convert and then deliver.</p>
+
+<div style="margin:1.75rem 0;padding:1.4rem 1.5rem;border:1px solid rgba(0,223,130,0.3);border-left:4px solid var(--pts-accent);border-radius:12px;background:rgba(0,223,130,0.06)">
+  <p style="margin:0 0 0.6rem;font-weight:700;color:var(--pts-forest);font-size:1.05rem">Qualified for agentic-AI roles but getting no US interviews?</p>
+  <p style="margin:0 0 0.8rem;font-size:0.95rem">Tell us the country, your target agentic-AI role, your years of experience, your main job-search problem and the service you want (Profile Engineering, Profile Marketing, or the full Get Interview Scheduled). We&rsquo;ll review how your real work is being represented and fix the signal.</p>
+  <p style="margin:0;font-size:0.95rem"><strong><a href="/get-interview-scheduled-usa/">&rarr; Start with Get Interview Scheduled USA</a></strong> &nbsp;·&nbsp; <a href="/ai-engineer-profile-positioning/">AI Engineer Profile Positioning</a> &nbsp;·&nbsp; <a href="/ai-ml-candidate-marketing-usa/">AI/ML Candidate Marketing USA</a></p>
+</div>
+
+<hr>
+
+<h2 id="faq">Frequently asked questions</h2>
+
+<h3>Why am I not getting agentic AI interviews despite strong experience?</h3>
+<p>Usually a signalling problem: in a market full of &ldquo;I built a chatbot&rdquo; profiles, US recruiters filter for evidence of production agent work &mdash; stateful orchestration, tool authorization, evaluation, reliability. If your resume lists frameworks but not what you bounded, measured and operated, it reads as demo-level and is filtered early. The fix is precise re-signalling of real work.</p>
+
+<h3>What do US employers look for on an agentic AI engineer resume?</h3>
+<p>Production over demo, control and safety (scoped tools, authorization), evaluation of non-deterministic output, and measured outcomes (task success, latency, cost per run) &mdash; not a technology list.</p>
+
+<h3>How do I show agentic AI experience without exaggerating?</h3>
+<p>Describe real work in production terms: what the agent could do, how you constrained it, how you verified it, what it cost or saved &mdash; using defensible figures. Call a prototype a prototype. Profile Engineering reframes genuine experience; it never fabricates employers, projects, metrics or credentials.</p>
+
+<h3>What is the difference between Profile Engineering and Profile Marketing?</h3>
+<p>Profile Engineering is content and structure (resume framing, LinkedIn keywords); Profile Marketing is distribution (getting the profile in front of the right recruiters). Get Interview Scheduled combines both to convert discovery into interviews.</p>
+
+<h3>Can anyone guarantee interviews or offers?</h3>
+<p>No. No legitimate service can guarantee interviews, offers or salary. These services improve discoverability and response rates by making real experience map clearly to target roles; outcomes still depend on your skills, the market and your targeting.</p>

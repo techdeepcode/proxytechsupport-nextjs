@@ -1,0 +1,155 @@
+<p>There is a word doing quiet damage on Canadian AI resumes right now, and the word is &ldquo;chatbot.&rdquo; Not literally &mdash; most people don&rsquo;t write it &mdash; but the <em>shape</em> of it: &ldquo;Built a GenAI assistant that answers questions using OpenAI and a vector database.&rdquo; To the engineer who wrote it, that sentence describes months of real work. To a Canadian recruiter screening for a bank or a large enterprise, it describes a demo &mdash; and demos don&rsquo;t get interviews for roles that put AI near regulated data. That perception gap, not a lack of skill, is why a lot of capable people in Toronto, Montreal and Vancouver are sending out GenAI resumes into silence.</p>
+
+<p>This guide is about closing that gap for agentic-AI applicants in Canada: how Canadian recruiters actually distinguish &ldquo;built a chatbot&rdquo; from &ldquo;can engineer a production agent,&rdquo; and how to re-signal your real experience so you land on the right side of it &mdash; without inventing anything. For the Canadian AI employer landscape (Vector Institute, Mila, Cohere, the bank AI labs) see our companion <a href="/ai-ml-engineer-jobs-canada/">AI/ML engineer jobs in Canada</a> guide; this piece is specifically about why your resume isn&rsquo;t converting and what to do about it.</p>
+
+<div style="margin:1.75rem 0;padding:1.25rem 1.4rem;border:1px solid rgba(0,223,130,0.28);border-left:4px solid var(--pts-accent);border-radius:10px;background:rgba(0,223,130,0.05)">
+  <p style="margin:0 0 0.5rem;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:700;color:var(--pts-forest)">The one-sentence diagnosis</p>
+  <p style="margin:0;font-size:0.95rem">Canadian enterprise employers aren&rsquo;t asking &ldquo;can you use an LLM?&rdquo; &mdash; they assume you can. They&rsquo;re asking &ldquo;can you make one <strong>safe, grounded, reliable and deployable</strong> near our data?&rdquo; Your resume probably answers the first question when it needs to answer the second. <a href="/ai-ml-candidate-marketing-canada/">Profile Engineering</a> fixes that with your real work.</p>
+</div>
+
+<p style="font-size:0.9rem;color:var(--pts-text-subtle)"><em>Published 17 November 2026. Roughly a 11-minute read.</em></p>
+
+<hr>
+
+<h2 id="contents">What this guide covers</h2>
+<ul>
+  <li><a href="#gap">The chatbot-vs-agent perception gap, concretely</a></li>
+  <li><a href="#canada">What Canadian employers specifically screen for</a></li>
+  <li><a href="#five">The five signals that move you to the shortlist</a></li>
+  <li><a href="#rewrite">Re-signalling your real work (honestly)</a></li>
+  <li><a href="#azure">The Azure question in Canadian enterprise</a></li>
+  <li><a href="#linkedin">LinkedIn for Canadian recruiter sourcing</a></li>
+  <li><a href="#plan">A practical action plan</a></li>
+  <li><a href="#services">Profile Engineering, Profile Marketing and Get Interview Scheduled Canada</a></li>
+  <li><a href="#faq">Frequently asked questions</a></li>
+</ul>
+
+<hr>
+
+<h2 id="gap">The chatbot-vs-agent perception gap, concretely</h2>
+
+<p>&ldquo;Chatbot&rdquo; and &ldquo;production agent&rdquo; can describe the same codebase. The difference a Canadian recruiter is reading for is not the technology &mdash; it&rsquo;s whether you engineered the things that make an AI system <em>trustworthy inside an institution</em>. A chatbot answers; an agent answers <em>and you can prove it only touched allowed data, grounded its answer in sources, behaved reliably, and left a trail</em>. In a Canadian bank, the second set is the entire job. When your resume only describes the answering, you&rsquo;ve handed the recruiter no way to tell you apart from the hundred weekend projects in the same pile.</p>
+
+<p>This matters more in Canada than in some markets because so much of the agentic-AI hiring is concentrated in financial services, insurance, telecom and government-adjacent enterprises &mdash; environments where &ldquo;move fast and demo&rdquo; is a disqualifier and &ldquo;safe, grounded, auditable&rdquo; is the hiring bar. The <a href="/blog/agentic-ai-interview-proxy-canada-2026/">Canadian agentic-AI interview itself</a> is built around exactly these controls, so a resume that signals them is also a resume that previews a candidate who will pass the loop.</p>
+
+<hr>
+
+<h2 id="canada">What Canadian employers specifically screen for</h2>
+
+<p>Across Canadian enterprise job descriptions for agentic-AI and GenAI engineers, the same requirements recur. Read them as the checklist your resume is being graded against:</p>
+
+<ul>
+  <li><strong>Data access &amp; security awareness</strong> &mdash; can you be trusted to build something that respects who-can-see-what? This is non-negotiable in regulated shops.</li>
+  <li><strong>Grounding &amp; retrieval quality</strong> &mdash; RAG that is actually accurate and evaluated, not just wired up.</li>
+  <li><strong>Reliability &amp; production operation</strong> &mdash; did it run for real, handle failure, and stay up?</li>
+  <li><strong>Multi-agent / workflow orchestration</strong> &mdash; increasingly, structuring multiple steps or roles (often LangGraph), not a single prompt.</li>
+  <li><strong>Cloud deployment, frequently Azure</strong> &mdash; the dominant enterprise cloud in Canadian banking and insurance.</li>
+</ul>
+
+<p>Here&rsquo;s the encouraging part: if you&rsquo;ve built a real agentic system, you almost certainly did several of these &mdash; you just didn&rsquo;t write them down, because at the time they felt like &ldquo;the boring parts.&rdquo; The boring parts are exactly the signal.</p>
+
+<hr>
+
+<h2 id="five">The five signals that move you to the shortlist</h2>
+
+<table>
+  <thead>
+    <tr><th>Signal</th><th>Chatbot framing (filtered)</th><th>Enterprise-agent framing (shortlisted)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Data control</strong></td><td>&ldquo;Answered questions from company documents&rdquo;</td><td>&ldquo;Scoped retrieval to the requesting user&rsquo;s permissions; no cross-tenant access&rdquo;</td></tr>
+    <tr><td><strong>Grounding</strong></td><td>&ldquo;Used RAG&rdquo;</td><td>&ldquo;Grounded answers with citations; validated claims against sources before responding&rdquo;</td></tr>
+    <tr><td><strong>Reliability</strong></td><td>&ldquo;Built with LangChain&rdquo;</td><td>&ldquo;Handled tool failures and escalation; ran reliably at ~N tasks/day&rdquo;</td></tr>
+    <tr><td><strong>Orchestration</strong></td><td>&ldquo;Chained some prompts&rdquo;</td><td>&ldquo;Structured planning/retrieval/verification as a stateful LangGraph workflow&rdquo;</td></tr>
+    <tr><td><strong>Deployment</strong></td><td>&ldquo;Deployed to the cloud&rdquo;</td><td>&ldquo;Deployed on Azure with [specific services]; monitored cost and latency&rdquo;</td></tr>
+  </tbody>
+</table>
+
+<p>The right column invents nothing the left column didn&rsquo;t already do &mdash; it just names the engineering. That re-naming is the single highest-leverage change most Canadian applicants can make, and it&rsquo;s the core of <a href="/ai-ml-candidate-marketing-canada/">AI/ML candidate marketing</a> and <a href="/ai-engineer-profile-positioning/">AI engineer profile positioning</a>.</p>
+
+<hr>
+
+<h2 id="rewrite">Re-signalling your real work (honestly)</h2>
+
+<p>The method is simple and the ethics are strict: <strong>surface what you did; never invent what you didn&rsquo;t.</strong> For each AI project, write honest answers to five questions, and let the answers become your bullets:</p>
+
+<ol>
+  <li><strong>What data could it touch, and how did you bound that?</strong> Even &ldquo;read-only, one dataset&rdquo; is a real control worth stating.</li>
+  <li><strong>How did you keep it from making things up?</strong> Citations, validation, a human check &mdash; whatever you actually did.</li>
+  <li><strong>What happened when something failed?</strong> Retry, escalate, fall back &mdash; name it.</li>
+  <li><strong>How was it structured?</strong> Single prompt, a chain, or a real multi-step workflow?</li>
+  <li><strong>Where and how did it run, and what did that cost or save?</strong> Use only defensible numbers.</li>
+</ol>
+
+<p>If an honest answer is &ldquo;it was a proof of concept,&rdquo; write proof of concept &mdash; and then show the thinking. Canadian interviewers, especially at banks, are allergic to inflation; precision reads as integrity, and integrity is a hiring signal in regulated environments.</p>
+
+<div style="margin:1.75rem 0;padding:1.1rem 1.3rem;border:1px dashed rgba(0,223,130,0.4);border-radius:10px;background:rgba(0,223,130,0.04)">
+  <p style="margin:0;font-size:0.95rem"><strong>Can&rsquo;t see your own work clearly?</strong> Most people undersell the exact parts Canadian employers want. <a href="/get-interview-scheduled-canada/">Get Interview Scheduled Canada</a> starts with a profile review that extracts these enterprise signals from what you&rsquo;ve genuinely built &mdash; no fabrication, just accurate reframing.</p>
+</div>
+
+<hr>
+
+<h2 id="azure">The Azure question in Canadian enterprise</h2>
+
+<p>Because Azure is so dominant in Canadian banking and insurance, genuine Azure experience is a disproportionately strong signal &mdash; <em>when it&rsquo;s real</em>. If you&rsquo;ve deployed agents or RAG on Azure, name the specific services and what you did with them, rather than listing &ldquo;Azure&rdquo; as a bare keyword. A single, specific, true Azure project (&ldquo;deployed a retrieval agent on Azure, used managed identity for data access, monitored cost per query&rdquo;) beats a long unsupported cloud list. If your experience is on AWS or GCP instead, that&rsquo;s fine &mdash; present it honestly and emphasize transferable cloud and deployment judgment. Don&rsquo;t claim Azure you don&rsquo;t have; it surfaces instantly in a technical screen.</p>
+
+<hr>
+
+<h2 id="linkedin">LinkedIn for Canadian recruiter sourcing</h2>
+
+<p>Much Canadian agentic-AI hiring runs through recruiter sourcing before you ever apply, so LinkedIn is a search surface, not a resume copy:</p>
+<ul>
+  <li><strong>Headline with real keywords:</strong> &ldquo;Agentic AI / GenAI Engineer | LangGraph, enterprise RAG, Azure AI | Toronto&rdquo; is findable; &ldquo;AI enthusiast&rdquo; is not.</li>
+  <li><strong>About section in the enterprise register</strong> &mdash; data control, grounding, reliability, deployment &mdash; in the first two lines.</li>
+  <li><strong>Skills and location/remote settings</strong> are literal recruiter filters; include the specific terms (LangGraph, Azure AI, RAG) that are true of you.</li>
+  <li><strong>Consistency with the resume</strong> &mdash; same projects, same honest numbers, nothing that contradicts under scrutiny.</li>
+</ul>
+<p>Getting that engineered profile actually <em>seen</em> by Canadian recruiters is <a href="/ai-ml-candidate-marketing-canada/">Profile Marketing</a>.</p>
+
+<hr>
+
+<h2 id="plan">A practical action plan</h2>
+<ol>
+  <li><strong>Audit the signal:</strong> for each project, answer the five honest questions above.</li>
+  <li><strong>Rewrite every bullet</strong> from chatbot-framing to enterprise-agent framing &mdash; name the control, the grounding, the reliability, the deployment.</li>
+  <li><strong>Rebuild LinkedIn</strong> as a Canadian recruiter search surface.</li>
+  <li><strong>Target tightly:</strong> 10&ndash;15 well-matched Canadian roles with a tuned summary and short recruiter note, not a thousand blasts &mdash; the failure mode our <a href="/blog/applied-1000-jobs-no-interviews-it-resume-2026/">applied-to-1,000-jobs guide</a> dissects.</li>
+  <li><strong>Measure:</strong> still silent after a dozen sharp applications usually means the profile still reads demo-level &mdash; get an outside review.</li>
+</ol>
+
+<hr>
+
+<h2 id="services">Profile Engineering, Profile Marketing and Get Interview Scheduled Canada</h2>
+
+<p>Three services, three distinct failure points:</p>
+<ul>
+  <li><strong><a href="/ai-engineer-profile-positioning/">Profile Engineering</a></strong> &mdash; fixes how your real enterprise-agent work is framed so Canadian filters and recruiters recognize it. For when you&rsquo;re qualified but silent.</li>
+  <li><strong><a href="/ai-ml-candidate-marketing-canada/">Profile Marketing</a></strong> &mdash; gets the profile in front of the right Canadian recruiters. For when you&rsquo;re strong but invisible.</li>
+  <li><strong><a href="/get-interview-scheduled-canada/">Get Interview Scheduled Canada</a></strong> &mdash; combines both to turn discovery into booked interviews.</li>
+</ul>
+<p>None invents experience; none guarantees interviews or offers. They make genuine skill legible and visible in a market that over-indexes on the enterprise signals. Once interviews land, the <a href="/blog/agentic-ai-interview-proxy-canada-2026/">Interview Proxy Canada</a> track helps you convert.</p>
+
+<div style="margin:1.75rem 0;padding:1.4rem 1.5rem;border:1px solid rgba(0,223,130,0.3);border-left:4px solid var(--pts-accent);border-radius:12px;background:rgba(0,223,130,0.06)">
+  <p style="margin:0 0 0.6rem;font-weight:700;color:var(--pts-forest);font-size:1.05rem">GenAI resume getting no traction in Canada?</p>
+  <p style="margin:0 0 0.8rem;font-size:0.95rem">Tell us the country, your target agentic-AI role, your years of experience, your main job-search problem and the service you want. We&rsquo;ll review how your real work is represented and re-signal it for Canadian enterprise employers.</p>
+  <p style="margin:0;font-size:0.95rem"><strong><a href="/get-interview-scheduled-canada/">&rarr; Start with Get Interview Scheduled Canada</a></strong> &nbsp;·&nbsp; <a href="/ai-ml-candidate-marketing-canada/">AI/ML Candidate Marketing Canada</a> &nbsp;·&nbsp; <a href="/ai-engineer-profile-positioning/">AI Engineer Profile Positioning</a></p>
+</div>
+
+<hr>
+
+<h2 id="faq">Frequently asked questions</h2>
+
+<h3>Why is my GenAI resume not getting interviews for agentic AI jobs in Canada?</h3>
+<p>Usually it signals &ldquo;chatbot/demo&rdquo; when Canadian employers &mdash; especially banks and enterprises &mdash; hire for production, enterprise-grade agent engineering. They screen for security, data controls, grounding, reliability and deployment. If your resume lists tools but not how you made something safe and operable, it&rsquo;s sorted with the demos.</p>
+
+<h3>How do Canadian recruiters tell a chatbot builder from an enterprise agent engineer?</h3>
+<p>By the enterprise signals: did you control data access, ground and validate outputs, run reliably at real volume, handle failure, and deploy properly (often on Azure)? Same engineer, different framing.</p>
+
+<h3>I only built a prototype &mdash; can I still apply?</h3>
+<p>Yes. Present it honestly as a prototype and show the engineering judgment. A precisely-described prototype beats a vaguely-inflated &ldquo;production system.&rdquo; Profile Engineering surfaces genuine engineering; it never fabricates scale, employers or metrics.</p>
+
+<h3>Does Azure experience matter for agentic AI jobs in Canada?</h3>
+<p>Often yes &mdash; Azure is dominant in Canadian banking and insurance, so genuine, specific Azure deployment experience is a strong signal. Name the services and what you did; don&rsquo;t keyword-list Azure without substance.</p>
+
+<h3>Can you guarantee interviews?</h3>
+<p>No. No legitimate service can guarantee interviews, offers or salary. These services improve discoverability and response rates by making real experience map clearly to Canadian roles; outcomes depend on your skills, the market and targeting.</p>

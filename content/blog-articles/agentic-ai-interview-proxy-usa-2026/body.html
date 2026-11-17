@@ -1,0 +1,213 @@
+<p>There is a specific moment in a 2026 agentic-AI interview where strong candidates come apart. The coding is fine. The retrieval question is fine. Then the interviewer says: <em>&ldquo;Okay &mdash; now you have forty of these agents running in production, they call tools you don&rsquo;t fully control, some of them loop, and finance wants the monthly bill explained. Design that.&rdquo;</em> The room goes quiet, and a candidate who can obviously <em>build</em> an agent discovers they have never been asked to <em>operate a fleet of them</em>. That gap &mdash; between building one agent and running many under real constraints &mdash; is what senior US agentic interviews are now built to find.</p>
+
+<p>This guide is for engineers preparing for those rounds in the United States: Agentic AI Engineer, AI Platform Engineer, Forward Deployed Engineer and AI Architect loops at companies that have moved agents past the demo stage. It is deliberately narrow. It is not a survey of &ldquo;AI interview questions,&rdquo; and it is not a services pitch. It walks through one substantial system-design scenario &mdash; a production multi-agent platform &mdash; the way a good interviewer would push on it, and it shows where <a href="/proxy-interview-usa/">Interview Proxy USA</a> preparation fits for candidates who want to rehearse this format with an engineer who builds these systems. If you only read one section, read the worked platform design.</p>
+
+<div style="margin:1.75rem 0;padding:1.25rem 1.4rem;border:1px solid rgba(0,223,130,0.28);border-left:4px solid var(--pts-accent);border-radius:10px;background:rgba(0,223,130,0.05)">
+  <p style="margin:0 0 0.5rem;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:700;color:var(--pts-forest)">Who this is for</p>
+  <p style="margin:0;font-size:0.95rem">Senior and mid-senior engineers with a scheduled US agentic-AI interview who can build agents but have not had to defend <strong>evaluation, failure recovery, tool authorization and cost</strong> at fleet scale. If that is your interview this week, our <a href="/proxy-interview-usa/">Interview Proxy USA</a> team runs mock agent system-design rounds in your exact stack. Share your role, the format and the date near the end of this guide.</p>
+</div>
+
+<p style="font-size:0.9rem;color:var(--pts-text-subtle)"><em>Published 17 November 2026. Roughly a 13-minute read.</em></p>
+
+<hr>
+
+<h2 id="contents">What this guide covers</h2>
+<ul>
+  <li><a href="#shift">Why US agentic interviews moved from &ldquo;build&rdquo; to &ldquo;operate&rdquo;</a></li>
+  <li><a href="#prompt">The system-design prompt, as it is really asked</a></li>
+  <li><a href="#decompose">Step 1 &mdash; decompose before you draw boxes</a></li>
+  <li><a href="#orchestration">Step 2 &mdash; orchestration and state with LangGraph</a></li>
+  <li><a href="#tools">Step 3 &mdash; tool access and authorization with MCP</a></li>
+  <li><a href="#eval">Step 4 &mdash; evaluating a non-deterministic system</a></li>
+  <li><a href="#failure">Step 5 &mdash; failure recovery and the retry trap</a></li>
+  <li><a href="#cost">Step 6 &mdash; latency, cost and the dynamic-call problem</a></li>
+  <li><a href="#followups">Follow-up questions a senior interviewer will add</a></li>
+  <li><a href="#prep">How Interview Proxy USA preparation runs for this format</a></li>
+  <li><a href="#faq">Frequently asked questions</a></li>
+</ul>
+
+<hr>
+
+<h2 id="shift">Why US agentic interviews moved from &ldquo;build&rdquo; to &ldquo;operate&rdquo;</h2>
+
+<p>Through 2024 and early 2025, an agentic interview in the US often stopped at &ldquo;wire an LLM to a couple of tools and let it decide what to call.&rdquo; That bar has risen because the industry crossed a line: enough companies have shipped agents that the interesting failures are now operational, not conceptual. Interviewers have been paged at 2am because an agent retried a non-idempotent tool call and double-charged a customer. They have watched a $400/month prototype become a $40,000/month line item because nobody capped the planning loop. They have had an agent confidently complete a task <em>wrong</em> and had no evaluation in place to catch it. So the interview now tests whether you have lived through &mdash; or at least reasoned seriously about &mdash; those failures.</p>
+
+<p>Concretely, a US agentic system-design round is probing four senior instincts. First, <strong>bounding autonomy</strong>: an agent that can do anything is a liability, so how do you constrain what it is allowed to do? Second, <strong>evaluation under non-determinism</strong>: the same input can produce different trajectories, so how do you even know it works? Third, <strong>failure as a first-class path</strong>: multi-step tasks fail halfway, so what is the recovery model? Fourth, <strong>cost and latency when the number of model calls is itself variable</strong>. Candidates who treat these as afterthoughts read as demo-builders; candidates who lead with them read as people you can put on-call. If you want the broader US interview landscape first, our companion piece on <a href="/blog/ai-coding-interview-proxy-usa-2026/">how AI coding rounds and system design are changing in 2026</a> sets the scene, and the <a href="/blog/interview-proxy-usa-proxy-job-support-2026/">Interview Proxy USA &amp; Proxy Job Support guide</a> covers non-agentic tracks.</p>
+
+<hr>
+
+<h2 id="prompt">The system-design prompt, as it is really asked</h2>
+
+<p>Here is a representative prompt, close to what several US teams actually use. Read it once and notice how much of it is about constraints, not capabilities.</p>
+
+<div style="margin:1.5rem 0;padding:1.1rem 1.3rem;border:1px solid rgba(0,0,0,0.12);border-left:4px solid var(--pts-forest);border-radius:10px;background:rgba(0,0,0,0.02)">
+  <p style="margin:0;font-size:0.95rem"><strong>Prompt.</strong> &ldquo;We run a B2B product. Customers submit support-and-remediation requests in natural language &mdash; &lsquo;reconcile these two invoices and open a credit if they disagree.&rsquo; Design a production platform where AI agents handle these end-to-end: they read the request, retrieve the relevant records and policies, call internal tools to act, and either complete the task or escalate. It must run thousands of these a day, asynchronously, across many customers. Walk me through the architecture, how you&rsquo;d know it&rsquo;s working, what happens when a step fails, and how you&rsquo;d keep the cost sane.&rdquo;</p>
+</div>
+
+<p>Weak candidates immediately start naming frameworks. Strong candidates slow down and ask the questions that reveal the real shape of the problem: Are the actions reversible or not (that changes everything about retries)? Is there a human who can approve sensitive steps, and what is the latency budget for that? How bad is a wrong action versus a slow action? What&rsquo;s the data boundary &mdash; can an agent for customer A ever see customer B&rsquo;s records? The interviewer is watching whether you treat the agent as a <em>system component with blast radius</em> or as a clever text box.</p>
+
+<hr>
+
+<h2 id="decompose">Step 1 &mdash; decompose before you draw boxes</h2>
+
+<p>The single most senior move in this round is refusing to put everything in one agent. A monolithic &ldquo;do-everything&rdquo; agent with twenty tools is hard to evaluate, hard to secure and hard to debug &mdash; when it goes wrong you cannot tell <em>which</em> decision was wrong. Decompose the request into a small number of roles with clear responsibilities, and say explicitly why. A clean decomposition for the prompt above:</p>
+
+<table>
+  <thead>
+    <tr><th>Agent / role</th><th>Responsibility</th><th>Why it&rsquo;s separate</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Intake / planner</strong></td><td>Parse the request, classify it, produce a bounded plan of steps.</td><td>Planning quality is testable on its own; keeps reasoning out of the acting layer.</td></tr>
+    <tr><td><strong>Retriever (agentic RAG)</strong></td><td>Fetch the specific records and policy documents the task needs, with citations.</td><td>Retrieval quality can be measured independently; isolates data access.</td></tr>
+    <tr><td><strong>Actor</strong></td><td>Call internal tools to actually do the work (open credit, adjust invoice).</td><td>This is the blast-radius surface &mdash; it gets the tightest permissions and the most logging.</td></tr>
+    <tr><td><strong>Verifier / critic</strong></td><td>Check the actor&rsquo;s result against the retrieved evidence before it&rsquo;s final.</td><td>Catches confidently-wrong completions; your main defense against silent failure.</td></tr>
+    <tr><td><strong>Supervisor</strong></td><td>Route between the above, decide when to escalate to a human, own the task lifecycle.</td><td>One place to reason about the whole trajectory, retries and termination.</td></tr>
+  </tbody>
+</table>
+
+<p>Say out loud <em>why</em> separation helps: each role becomes independently evaluable, the actor can be sandboxed with the least privilege it needs, and when a task fails you can point at the exact role that failed. This is the supervisor / specialist pattern; name it, but spend your words on the reasoning. An interviewer who hears &ldquo;I split planning, retrieval, acting and verification so I can evaluate and secure each separately&rdquo; already knows you have done this before.</p>
+
+<hr>
+
+<h2 id="orchestration">Step 2 &mdash; orchestration and state with LangGraph</h2>
+
+<p>Now connect the roles. This is where LangGraph earns its place in the answer &mdash; not as a buzzword but because the problem is genuinely a <em>stateful graph</em>: nodes that act, edges that depend on results, loops that must terminate, and a persisted state you can checkpoint and resume. Describe the graph in those terms.</p>
+
+<pre><code># Conceptual LangGraph shape — describe, don't memorize
+# State is explicit and persisted (checkpointed) so a task can resume.
+class TaskState(TypedDict):
+    request: str
+    plan: list[Step]
+    evidence: list[Citation]
+    actions_taken: list[ActionLog]   # for audit + idempotency
+    status: Literal["planning","retrieving","acting","verifying","escalated","done","failed"]
+    attempts: int
+
+graph.add_node("plan", planner)
+graph.add_node("retrieve", retriever)
+graph.add_node("act", actor)
+graph.add_node("verify", verifier)
+graph.add_conditional_edges("verify", route_after_verify)   # done | retry | escalate
+graph.set_entry_point("plan")
+# Checkpointer persists state after every node -> resumable, auditable, debuggable.
+app = graph.compile(checkpointer=durable_store, interrupt_before=["act"])  # human gate option</code></pre>
+
+<p>The points to make while drawing this: <strong>state is explicit and persisted after each node</strong>, so a crash or a deploy mid-task doesn&rsquo;t lose work and you can resume exactly where you were &mdash; this is what makes thousands of async tasks survivable. <strong>Loops are bounded</strong> by an attempt counter in state, because an unbounded plan&ndash;act&ndash;verify loop is both a cost incident and an availability incident waiting to happen. And <strong>the interrupt-before-act capability</strong> gives you a clean human-in-the-loop seam without rewriting the graph. When you mention checkpointing, a senior interviewer will often follow with &ldquo;where do you store that state and what happens on a schema change?&rdquo; &mdash; have an answer (durable store keyed by task id; versioned state; migrate-or-drain on breaking changes).</p>
+
+<hr>
+
+<h2 id="tools">Step 3 &mdash; tool access and authorization with MCP</h2>
+
+<p>The actor has to touch real systems, and this is where you demonstrate the &ldquo;blast radius&rdquo; instinct. In 2026, the Model Context Protocol (MCP) has become the common way to expose tools and data to agents through a standard server interface, so it is reasonable to frame tool access as a set of MCP servers &mdash; one per capability domain &mdash; rather than a pile of ad-hoc functions. But the protocol is not the point; <strong>authorization</strong> is.</p>
+
+<ul>
+  <li><strong>Least privilege per agent.</strong> The retriever gets read-only, scoped MCP tools; the actor gets the narrow write tools it needs and nothing else. The planner gets no tools at all &mdash; it only plans. Spell this out; it is the single clearest signal of production maturity.</li>
+  <li><strong>Authorization happens at the tool boundary, not in the prompt.</strong> &ldquo;Don&rsquo;t touch other customers&rsquo; data&rdquo; in a system prompt is not a control. The MCP server enforces the tenant scope and the permission check, so a jailbroken or confused agent still cannot exceed its grant. Say explicitly that you never trust the model to enforce its own limits.</li>
+  <li><strong>Idempotency and reversibility.</strong> Write tools should take an idempotency key (the task id) so a retry can&rsquo;t double-apply. Irreversible actions (issuing a payment) route through the human gate; reversible ones can be more autonomous.</li>
+  <li><strong>Every tool call is logged</strong> with inputs, outputs, the agent and the task &mdash; both for debugging and for the audit trail the business will eventually demand.</li>
+</ul>
+
+<p>If the role leans security-heavy, this is where candidates who have read about prompt injection and tool abuse stand out; our overview of <a href="/mcp-server-ai-job-support/">MCP server engineering</a> and the broader <a href="/agentic-ai-interview-proxy-support/">Agentic AI Interview Proxy</a> track go deeper into these tool-authorization patterns.</p>
+
+<div style="margin:1.75rem 0;padding:1.1rem 1.3rem;border:1px dashed rgba(0,223,130,0.4);border-radius:10px;background:rgba(0,223,130,0.04)">
+  <p style="margin:0;font-size:0.95rem"><strong>Interview this week?</strong> If you have a scheduled US agentic-AI system-design round, a <a href="/proxy-interview-usa/">Live Interview Proxy</a> mock with an engineer who ships agent platforms will surface exactly these gaps before the real loop does. See <a href="/ai-ml-interview-proxy-support-usa/">AI/ML Interview Proxy USA</a> for the full track.</p>
+</div>
+
+<hr>
+
+<h2 id="eval">Step 4 &mdash; evaluating a non-deterministic system</h2>
+
+<p>&ldquo;How do you know it&rsquo;s working?&rdquo; is the question that most cleanly separates levels. For a deterministic service you have correctness tests; for an agent, the same input can take different valid paths, and a plausible-looking answer can be wrong. You need an evaluation strategy, and you should present it as layers:</p>
+
+<ol>
+  <li><strong>Offline evaluation on a curated set.</strong> A versioned dataset of representative tasks with known-good outcomes. You score task success (did it reach the correct end state?), not token overlap. This gates deploys.</li>
+  <li><strong>Component evals.</strong> Because you decomposed, you can measure retrieval separately (did it fetch the right records and policies?) from acting (given correct evidence, did it take the correct action?). When overall quality drops, component evals tell you <em>which</em> stage regressed &mdash; a point our note on <a href="/blog/why-rag-retrieval-quality-drops-in-production/">why RAG retrieval quality drops in production</a> expands on.</li>
+  <li><strong>The verifier/critic as an online check.</strong> The in-graph verifier is itself an evaluation step that runs on every live task &mdash; it compares the actor&rsquo;s result to the retrieved evidence and can force a retry or escalation before anything is final.</li>
+  <li><strong>LLM-as-judge, used carefully.</strong> For fuzzy quality (tone, completeness) an LLM judge with a rubric can score a sample of live traffic. Say the honest caveat: judges drift and can be gamed, so you calibrate them against human-labeled samples and never let a judge be the only gate on an irreversible action.</li>
+</ol>
+
+<p>The senior framing to state explicitly: <em>evaluation is not a one-time benchmark, it is a pipeline that runs offline before deploy and online in production.</em> Candidates who can describe both halves &mdash; and admit the limits of LLM judges &mdash; are the ones teams trust to own quality.</p>
+
+<hr>
+
+<h2 id="failure">Step 5 &mdash; failure recovery and the retry trap</h2>
+
+<p>Multi-step tasks fail in the middle, and naive retries are where agents cause real damage. This is the sub-question where you can most impress. Walk the failure modes and the specific recovery for each:</p>
+
+<table>
+  <thead>
+    <tr><th>Failure</th><th>Wrong reflex</th><th>Senior answer</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Tool call times out after a write may have succeeded</td><td>Blindly retry</td><td>Idempotency key on the write; retry is safe because the second call is a no-op. Never retry a non-idempotent action without this.</td></tr>
+    <tr><td>Agent loops without converging</td><td>Let it run</td><td>Bounded attempts in state; on limit, escalate to human with full context, don&rsquo;t fail silently.</td></tr>
+    <tr><td>Retriever returns nothing relevant</td><td>Act on weak evidence</td><td>Verifier blocks the action; task escalates rather than acting on a guess.</td></tr>
+    <tr><td>Model/provider outage mid-task</td><td>Lose the task</td><td>Checkpointed state means the task resumes from the last node when the provider recovers; dead-letter queue for repeated failures.</td></tr>
+    <tr><td>Partial completion (step 3 of 5 done)</td><td>Restart from scratch</td><td>State records actions_taken; resume forward, compensate completed steps only if you must roll back.</td></tr>
+  </tbody>
+</table>
+
+<p>The theme to name: <strong>idempotency, bounded loops, checkpoint-and-resume, and escalate-don&rsquo;t-guess.</strong> Mention a dead-letter path for tasks that fail repeatedly so they surface to a human instead of silently retrying forever. This is the answer of someone who has been on-call for an agent system, and it is exactly the instinct that <a href="/agentic-ai-rag-mlops-job-support-usa/">production agentic engineering</a> hinges on.</p>
+
+<hr>
+
+<h2 id="cost">Step 6 &mdash; latency, cost and the dynamic-call problem</h2>
+
+<p>The last pillar is the one candidates forget and interviewers love: <strong>the number of model calls is not fixed.</strong> A task might take three LLM calls or thirty depending on how many times it loops, so cost and latency are emergent, not designed-in. Address it directly:</p>
+
+<ul>
+  <li><strong>Cap the work per task</strong> &mdash; max steps, max tool calls, a token/cost budget carried in state; when it&rsquo;s exceeded, escalate rather than spend unbounded money.</li>
+  <li><strong>Route by difficulty</strong> &mdash; a small/cheap model for classification and routing, a frontier model only where reasoning genuinely needs it. Most steps don&rsquo;t need the biggest model.</li>
+  <li><strong>Cache and reuse</strong> &mdash; cache retrieval results and stable sub-results within a task; use prompt caching where the provider supports it.</li>
+  <li><strong>Make cost observable per task</strong> &mdash; emit cost and token counts as telemetry so &ldquo;why did the bill jump?&rdquo; has an answer. This is where tracing meets FinOps.</li>
+  <li><strong>Async by default</strong> &mdash; these tasks run on a queue, not in a request-response path, so latency per step matters less than throughput and you can batch and backpressure.</li>
+</ul>
+
+<p>Tie it back to observability: every task emits a trace (OpenTelemetry-style spans across planner, retriever, actor, verifier) carrying latency, tokens and cost. That single decision &mdash; trace every trajectory &mdash; is what makes evaluation, debugging <em>and</em> cost control possible from one source of truth. Say that connection explicitly; it shows you see the platform as a whole.</p>
+
+<hr>
+
+<h2 id="followups">Follow-up questions a senior interviewer will add</h2>
+
+<p>Once the core design is on the board, expect two or three of these to probe depth. Have a one-paragraph answer ready for each:</p>
+
+<ul>
+  <li><strong>&ldquo;How do you test a change to the planner before shipping?&rdquo;</strong> &mdash; Offline eval set + shadow/replay on recorded tasks; compare task-success and cost deltas, not vibes.</li>
+  <li><strong>&ldquo;An agent did the wrong thing in prod. Walk me through debugging.&rdquo;</strong> &mdash; Pull the task trace, find which node produced the bad step, check whether it was a retrieval miss or an acting error (your component evals already distinguish these), reproduce from the checkpoint.</li>
+  <li><strong>&ldquo;Two agents need to coordinate. How?&rdquo;</strong> &mdash; Prefer the supervisor mediating over free-form agent-to-agent chatter; if genuine peer coordination is needed, a typed handoff contract and shared task state, not unbounded conversation.</li>
+  <li><strong>&ldquo;How do you stop prompt injection via a retrieved document?&rdquo;</strong> &mdash; Treat retrieved content as untrusted data, keep tool authorization at the server boundary so injected instructions can&rsquo;t escalate privilege, and have the verifier check actions against policy.</li>
+  <li><strong>&ldquo;What would you not use an agent for here?&rdquo;</strong> &mdash; The best answer in the room: anything deterministic and high-stakes that a plain workflow does more cheaply and safely. Knowing when <em>not</em> to use an agent is a senior signal.</li>
+</ul>
+
+<hr>
+
+<h2 id="prep">How Interview Proxy USA preparation runs for this format</h2>
+
+<p>Everything above is learnable, but it is hard to rehearse alone because the value is in the <em>follow-ups</em> &mdash; the pushback after your first answer. That is exactly what <a href="/proxy-interview-usa/">Interview Proxy USA</a> preparation provides for agentic roles: mock system-design rounds with an engineer who builds agent platforms, who will ask the eval, failure-recovery and cost questions the way a real US loop does, and review how you explain your <em>own</em> agent projects. It is preparation and coaching &mdash; you answer for yourself in the real interview; nobody sits it for you.</p>
+
+<p>A typical engagement: you share the target role, company stack and format; the engineer maps the likely rounds and the themes each tests; a diagnostic session finds where you&rsquo;re exposed (usually evaluation and cost, sometimes authorization); then round-specific mocks in your real stack with concrete feedback, timed to your interview date and US time zone. For the day-to-day equivalent once you&rsquo;re hired, <a href="/agentic-ai-job-support/">Agentic AI job support</a> covers delivery on a production agent codebase; for structuring the project narrative, see <a href="/how-to-explain-agentic-ai-project-in-interview/">how to explain an agentic-AI project in an interview</a>; and if the bottleneck is getting the interview at all, <a href="/get-interview-scheduled-usa/">Get Interview Scheduled USA</a> addresses discovery.</p>
+
+<div style="margin:1.75rem 0;padding:1.4rem 1.5rem;border:1px solid rgba(0,223,130,0.3);border-left:4px solid var(--pts-accent);border-radius:12px;background:rgba(0,223,130,0.06)">
+  <p style="margin:0 0 0.6rem;font-weight:700;color:var(--pts-forest);font-size:1.05rem">Have a US agentic-AI interview scheduled?</p>
+  <p style="margin:0 0 0.8rem;font-size:0.95rem">Tell us the country, the role (Agentic AI / AI Platform / Forward Deployed Engineer / AI Architect), the stack (LangGraph, MCP, Bedrock, Azure&hellip;), the interview round and your date, time and time zone. We&rsquo;ll match you with an engineer who runs these systems and rehearse the exact format.</p>
+  <p style="margin:0;font-size:0.95rem"><strong><a href="/proxy-interview-usa/">&rarr; Book Interview Proxy USA preparation</a></strong> &nbsp;·&nbsp; <a href="/ai-ml-interview-proxy-support-usa/">AI/ML Interview Proxy USA</a> &nbsp;·&nbsp; <a href="/agentic-ai-interview-proxy-support/">Agentic AI Interview Proxy</a></p>
+</div>
+
+<hr>
+
+<h2 id="faq">Frequently asked questions</h2>
+
+<h3>What is an agentic AI interview proxy in the USA?</h3>
+<p>It is interview-focused technical preparation for engineers pursuing agentic-AI and AI-platform roles in the United States &mdash; coaching and mock interviews with an engineer who works in the agent stack, so you can reason through multi-agent, LangGraph, MCP, RAG and reliability rounds. You still answer for yourself in the real interview; it is not identity substitution or secret live answering.</p>
+
+<h3>What do US agentic-AI system design interviews actually test?</h3>
+<p>How you operate agents in production, not just build one: orchestration and state, tool access and authorization, evaluation under non-determinism, failure recovery, and cost/latency when the number of model calls is variable. Senior trade-offs beat framework name-dropping.</p>
+
+<h3>How is this different from a normal LLM or RAG interview?</h3>
+<p>Agentic systems add autonomy &mdash; planning, tool calls, loops and persisted state &mdash; so the hard questions are about control: bounding actions, recovering from a mid-task failure, evaluating whether the agent did the right thing, and keeping cost predictable.</p>
+
+<h3>How should I present a production agent project?</h3>
+<p>Lead with the problem and constraint, then what the agent was allowed to do, how you bounded its tools, how you evaluated success, what you did on failure, and what it cost per task. Quantify only what you can honestly measure.</p>
+
+<h3>Does Interview Proxy preparation mean someone else does my interview?</h3>
+<p>No. Legitimate Interview Proxy and Live Interview Proxy preparation is coaching and mock interviewing. Identity substitution breaches interview-integrity rules; the value is that you can genuinely demonstrate what you know under pressure.</p>

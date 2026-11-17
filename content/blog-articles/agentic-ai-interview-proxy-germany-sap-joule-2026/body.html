@@ -1,0 +1,167 @@
+<p>There is a kind of agentic-AI interview you mostly only meet in Germany, and it starts with a question that would puzzle a Silicon Valley candidate: <em>&ldquo;This agent has to work with our SAP landscape &mdash; how do you connect it to the business processes and data that already live in the ERP, safely?&rdquo;</em> Germany&rsquo;s enterprise economy runs on SAP to a degree few other countries match, and SAP is a German company, so a large share of the country&rsquo;s agentic-AI engineering is not greenfield &mdash; it&rsquo;s about making intelligent agents cooperate with the system of record that already runs the business. Preparing for that is a different task from preparing for a startup AI interview, and that difference is what this guide is for.</p>
+
+<p>It&rsquo;s a technical interview guide for engineers and architects targeting SAP-centric and enterprise agentic-AI roles in Germany, built around one scenario &mdash; an SAP-integrated enterprise agent &mdash; with the Joule, SAP BTP, controlled-data, MCP/A2A and observability detail a German enterprise interview expects. It is deliberately careful about SAP product claims (see the note below) and shows where <a href="/proxy-interview-germany/">Interview Proxy Germany</a> preparation fits. For the job-search side, see the companion <a href="/blog/agentic-ai-jobs-germany-sap-ai-cv-2026/">agentic-AI jobs in Germany</a> guide.</p>
+
+<div style="margin:1.75rem 0;padding:1.25rem 1.4rem;border:1px solid rgba(0,223,130,0.28);border-left:4px solid var(--pts-accent);border-radius:10px;background:rgba(0,223,130,0.05)">
+  <p style="margin:0 0 0.5rem;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:700;color:var(--pts-forest)">A note on SAP product claims</p>
+  <p style="margin:0;font-size:0.95rem">SAP&rsquo;s AI capabilities (Joule, Joule Studio, SAP BTP, SAP AI Core and agent features) evolve fast. This guide treats them at the <strong>architecture-concept</strong> level and flags where you should <strong>verify current capability against SAP&rsquo;s official documentation</strong> before an interview. In the room, distinguishing confirmed capability from assumption is itself a senior signal.</p>
+</div>
+
+<p style="font-size:0.9rem;color:var(--pts-text-subtle)"><em>Published 17 November 2026. Roughly a 12-minute read.</em></p>
+
+<hr>
+
+<h2 id="contents">What this guide covers</h2>
+<ul>
+  <li><a href="#why">Why German enterprise interviews are SAP-shaped</a></li>
+  <li><a href="#landscape">The SAP AI landscape, at architecture level</a></li>
+  <li><a href="#prompt">The scenario, as a German interviewer asks it</a></li>
+  <li><a href="#data">Step 1 &mdash; controlled access to SAP business data</a></li>
+  <li><a href="#integration">Step 2 &mdash; integrating with SAP processes</a></li>
+  <li><a href="#protocols">Step 3 &mdash; MCP, A2A and interoperability (carefully)</a></li>
+  <li><a href="#observability">Step 4 &mdash; governance and observability</a></li>
+  <li><a href="#followups">Follow-up questions to expect</a></li>
+  <li><a href="#prep">How Interview Proxy Germany preparation works</a></li>
+  <li><a href="#faq">Frequently asked questions</a></li>
+</ul>
+
+<hr>
+
+<h2 id="why">Why German enterprise interviews are SAP-shaped</h2>
+
+<p>The concentration of SAP-run enterprises in Germany &mdash; manufacturing, automotive, logistics, chemicals, finance &mdash; means that when these companies hire agentic-AI engineers, the realistic brief is &ldquo;add intelligence to processes that already run on SAP,&rdquo; not &ldquo;build AI from scratch.&rdquo; So the interview tests a specific competence: can you design an agent that respects the ERP as the system of record, accesses only authorized business data, integrates with established processes, and fits enterprise governance &mdash; while still delivering genuine agentic value?</p>
+
+<p>The instincts probed are enterprise-architecture instincts: <strong>respect for the system of record</strong> (the agent augments SAP processes, it doesn&rsquo;t bypass controls), <strong>controlled data access</strong> (authorization inherited from enterprise identity), <strong>process integration</strong> (fitting existing workflows and approvals), <strong>governance</strong> (German enterprises take data protection and auditability seriously), and <strong>honest architecture</strong> (knowing what SAP tooling does and doesn&rsquo;t do). These connect to the broader <a href="/agentic-ai-interview-proxy-support/">Agentic AI Interview Proxy</a> and <a href="/azure-agentic-ai-proxy-interview-support/">Azure agentic-AI</a> tracks, since many German SAP shops also run Azure.</p>
+
+<hr>
+
+<h2 id="landscape">The SAP AI landscape, at architecture level</h2>
+
+<p>You should be able to talk about these at a conceptual level, and be candid that exact features change &mdash; verify specifics before your interview:</p>
+
+<table>
+  <thead>
+    <tr><th>Piece</th><th>What it is, conceptually</th><th>Interview-relevant point</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>SAP Joule</strong></td><td>SAP&rsquo;s generative-AI assistant/copilot embedded across SAP applications.</td><td>The user-facing AI layer inside the SAP experience; discuss where an agent complements vs duplicates it.</td></tr>
+    <tr><td><strong>Joule Studio / SAP Build</strong></td><td>Tooling SAP has described for building and extending AI skills/agents (verify current scope).</td><td>Where low-code agent/skill extension fits vs custom code; name the trade-off, flag uncertainty.</td></tr>
+    <tr><td><strong>SAP BTP</strong></td><td>SAP Business Technology Platform &mdash; the extension/integration platform.</td><td>Where custom agent logic and integrations typically live alongside SAP.</td></tr>
+    <tr><td><strong>SAP AI Core</strong></td><td>Runtime for AI workloads within the SAP ecosystem.</td><td>Where models/AI services can run close to SAP data and governance.</td></tr>
+  </tbody>
+</table>
+
+<p>The meta-skill here is calibration: know the shape of the SAP AI stack, and be the candidate who says &ldquo;I believe Joule Studio covers X &mdash; I&rsquo;d confirm against current SAP docs&rdquo; rather than bluffing. German enterprise interviewers, in particular, trust engineers who are precise about the boundary of their knowledge.</p>
+
+<hr>
+
+<h2 id="prompt">The scenario, as a German interviewer asks it</h2>
+
+<div style="margin:1.5rem 0;padding:1.1rem 1.3rem;border:1px solid rgba(0,0,0,0.12);border-left:4px solid var(--pts-forest);border-radius:10px;background:rgba(0,0,0,0.02)">
+  <p style="margin:0;font-size:0.95rem"><strong>Prompt.</strong> &ldquo;Procurement staff want to ask, in natural language, &lsquo;which open purchase orders for this supplier are overdue, and draft the follow-ups&rsquo; &mdash; over data that lives in our SAP system. Design an agent that does this: it understands the request, retrieves the right SAP data for only what the user is authorized to see, reasons about it, and drafts actions that go through our normal approval. Assume SAP is the system of record. Walk me through the architecture and how it stays governed.&rdquo;</p>
+</div>
+
+<p>The strong candidate immediately frames SAP as authoritative and the agent as an augmentation layer, then asks the right questions: How is user authorization represented, and can we inherit it so the agent never over-reads? Does the agent read SAP data through supported interfaces? Do drafted actions re-enter SAP&rsquo;s own approval flow rather than a parallel one? Where does the agent logic run relative to the data? Those questions show you respect the enterprise architecture rather than treating SAP as just another database.</p>
+
+<hr>
+
+<h2 id="data">Step 1 &mdash; controlled access to SAP business data</h2>
+
+<p>Start where a German enterprise starts: who is allowed to see what. SAP systems carry mature authorization models, and the single most important architectural principle to state is that <strong>the agent must inherit the requesting user&rsquo;s authorizations rather than hold broad standing access</strong>. Spell it out:</p>
+
+<ul>
+  <li><strong>Inherit enterprise identity and authorization.</strong> The agent acts on behalf of a specific procurement user and can only retrieve SAP data that user is entitled to &mdash; the authorization check lives at the data-access boundary, not in a prompt. A confused or manipulated agent still cannot over-read.</li>
+  <li><strong>Access through supported interfaces.</strong> Read SAP data via the system&rsquo;s sanctioned APIs/services rather than touching the database directly &mdash; this respects SAP&rsquo;s own controls and keeps you inside supported, upgrade-safe territory. (Confirm the specific interfaces for the SAP version in question.)</li>
+  <li><strong>Least privilege and purpose limitation.</strong> The agent reads only the fields the task needs; data-protection expectations in Germany make &ldquo;only what&rsquo;s necessary&rdquo; a real requirement, not a nicety.</li>
+  <li><strong>Where the logic runs matters.</strong> Keeping agent logic close to the data (e.g. within the SAP BTP / AI Core sphere) can help with data residency and governance &mdash; name it as a consideration and tie it to EU/German data-protection expectations.</li>
+</ul>
+
+<p>The sentence that lands: <em>&ldquo;In an SAP shop the agent is a governed participant in the existing authorization model, not a new privileged system beside it.&rdquo;</em></p>
+
+<hr>
+
+<h2 id="integration">Step 2 &mdash; integrating with SAP processes</h2>
+
+<p>Now the actions. The procurement follow-ups the agent drafts must not create a shadow process &mdash; they should re-enter SAP&rsquo;s own workflow and approvals. This is where candidates show enterprise maturity:</p>
+
+<ul>
+  <li><strong>Draft, don&rsquo;t execute silently.</strong> The agent proposes the follow-up actions; they flow into the normal approval chain a human already uses, so governance is preserved by construction.</li>
+  <li><strong>Augment existing workflows</strong> rather than replacing them &mdash; the agent handles the language understanding and the tedious assembly; SAP handles the authoritative state change.</li>
+  <li><strong>Idempotency and traceability</strong> on anything that writes back, keyed to the business object, so retries can&rsquo;t duplicate and every agent-originated action is identifiable.</li>
+  <li><strong>Consider where Joule fits.</strong> If the enterprise already uses Joule as the in-SAP assistant, discuss whether your agent should surface through that experience or stand alongside it &mdash; and be honest about what you&rsquo;d verify regarding Joule/Joule Studio extension capabilities before committing to an approach.</li>
+</ul>
+
+<p>Custom agent logic and integrations typically live on SAP BTP in this picture, orchestrated with the same stateful, human-in-the-loop patterns used elsewhere (a LangGraph-style graph with an approval interrupt is a reasonable way to describe the orchestration, even when the surrounding stack is SAP).</p>
+
+<div style="margin:1.75rem 0;padding:1.1rem 1.3rem;border:1px dashed rgba(0,223,130,0.4);border-radius:10px;background:rgba(0,223,130,0.04)">
+  <p style="margin:0;font-size:0.95rem"><strong>SAP-centric AI interview coming up in Germany?</strong> A <a href="/proxy-interview-germany/">Live Interview Proxy</a> mock with an engineer who works on enterprise agent architecture will rehearse the SAP-integration, data-access and governance answers &mdash; in German or English. See <a href="/agentic-ai-interview-proxy-support/">Agentic AI Interview Proxy</a>.</p>
+</div>
+
+<hr>
+
+<h2 id="protocols">Step 3 &mdash; MCP, A2A and interoperability (carefully)</h2>
+
+<p>Enterprise agent architecture increasingly raises standard protocols, and a German interviewer may ask where MCP (Model Context Protocol) or A2A (Agent-to-Agent) fit. Discuss them as architecture options, and be precise about certainty:</p>
+
+<ul>
+  <li><strong>MCP</strong> is a natural way to describe exposing tools and data sources to an agent through standardized servers &mdash; e.g. a server fronting the sanctioned SAP data interface, enforcing authorization at that boundary. Frame it as a clean integration pattern; verify any claim that a specific SAP product natively speaks MCP.</li>
+  <li><strong>A2A</strong> addresses agents communicating across systems or vendors. In a large enterprise with multiple agent initiatives, a standard interoperability layer is architecturally attractive; the industry has shown growing interest in agent interoperability standards. Discuss it as a direction and a design option, not as a guaranteed, shipped SAP capability.</li>
+  <li><strong>The honest framing wins:</strong> &ldquo;These protocols give us a vendor-neutral way to integrate and interoperate; I&rsquo;d confirm current support in the specific SAP products before designing around them.&rdquo; This is exactly the calibration German enterprise architects value, and it mirrors the patterns in our <a href="/foundry-agent-a2a-job-support/">agent A2A integration</a> and <a href="/mcp-server-ai-job-support/">MCP server</a> material.</li>
+</ul>
+
+<p>Avoid the trap of asserting a crisp &ldquo;SAP supports X protocol out of the box&rdquo; unless you know it for the version in play &mdash; a wrong confident claim about a product the interviewer knows well is worse than a careful, qualified one.</p>
+
+<hr>
+
+<h2 id="observability">Step 4 &mdash; governance and observability</h2>
+
+<p>Finish on governance, which German enterprises weight heavily. State that the agent is observable and auditable end-to-end: every data access (who, what, under whose authorization), every reasoning step and drafted action, and every approval is logged into a reconstructable trail. Tie it to three concerns German interviewers care about:</p>
+<ul>
+  <li><strong>Data protection</strong> &mdash; purpose-limited access, EU data residency considerations, no unnecessary data leaving the governed boundary.</li>
+  <li><strong>Auditability</strong> &mdash; given a request, you can reconstruct exactly what the agent saw, decided and drafted, and who approved it.</li>
+  <li><strong>Operational observability</strong> &mdash; the same per-task traces (latency, cost, failure) that power reliability and FinOps, consistent with <a href="/agentic-ai-rag-mlops-job-support-usa/">production agentic engineering</a> practice.</li>
+</ul>
+<p>The closing principle: <em>&ldquo;In a German SAP enterprise, an agent that can&rsquo;t be governed and audited can&rsquo;t be deployed &mdash; so I design those in from the first diagram.&rdquo;</em></p>
+
+<hr>
+
+<h2 id="followups">Follow-up questions to expect</h2>
+<ul>
+  <li><strong>&ldquo;How would you keep the agent from acting on data the user can&rsquo;t see?&rdquo;</strong> &mdash; Inherit SAP authorization at the data-access boundary; never a broad service credential.</li>
+  <li><strong>&ldquo;Build with Joule/Joule Studio or custom on BTP?&rdquo;</strong> &mdash; Discuss the trade-off; be candid about what you&rsquo;d verify about current Joule Studio extension scope.</li>
+  <li><strong>&ldquo;How does this respect data protection?&rdquo;</strong> &mdash; Purpose limitation, residency, minimal data movement, full audit.</li>
+  <li><strong>&ldquo;When is an agent the wrong choice in SAP?&rdquo;</strong> &mdash; Deterministic, well-served standard SAP processes don&rsquo;t need an agent; reserve it for language-heavy, cross-system, ambiguous tasks.</li>
+</ul>
+
+<hr>
+
+<h2 id="prep">How Interview Proxy Germany preparation works</h2>
+
+<p>The SAP-integration register is hard to rehearse without someone who knows both agents and enterprise architecture. <a href="/proxy-interview-germany/">Interview Proxy Germany</a> preparation provides mock architecture rounds with an engineer who works on enterprise agent systems, who&rsquo;ll push on controlled data access, process integration, protocol choices and governance the way a German enterprise panel does &mdash; and keep you honest about verifying SAP specifics. It is coaching and preparation, in German or English; you answer for yourself in the real interview.</p>
+
+<p>Typical engagement: share the role, stack, format and language; get a map of the likely rounds; a diagnostic to find where you&rsquo;re exposed (usually SAP data access and governance); then round-specific mocks timed to CET and your interview date. Once hired, <a href="/agentic-ai-job-support/">agentic-AI job support</a> helps with delivery; if getting the interview is the problem, <a href="/get-interview-scheduled-germany/">Get Interview Scheduled Germany</a> addresses discovery.</p>
+
+<div style="margin:1.75rem 0;padding:1.4rem 1.5rem;border:1px solid rgba(0,223,130,0.3);border-left:4px solid var(--pts-accent);border-radius:12px;background:rgba(0,223,130,0.06)">
+  <p style="margin:0 0 0.6rem;font-weight:700;color:var(--pts-forest);font-size:1.05rem">Have an SAP-centric agentic-AI interview in Germany scheduled?</p>
+  <p style="margin:0 0 0.8rem;font-size:0.95rem">Tell us the country, the role (SAP Business AI Architect / Agentic AI Engineer / AI Platform), the stack (SAP BTP, Joule, AI Core, MCP/A2A&hellip;), the interview round, the language and your date, time and time zone. We&rsquo;ll match you with an engineer who works on enterprise agent architecture and rehearse the exact format.</p>
+  <p style="margin:0;font-size:0.95rem"><strong><a href="/proxy-interview-germany/">&rarr; Book Interview Proxy Germany preparation</a></strong> &nbsp;·&nbsp; <a href="/foundry-agent-a2a-job-support/">Agent A2A integration</a> &nbsp;·&nbsp; <a href="/agentic-ai-interview-proxy-support/">Agentic AI Interview Proxy</a></p>
+</div>
+
+<hr>
+
+<h2 id="faq">Frequently asked questions</h2>
+
+<h3>Why do German agentic-AI interviews often involve SAP?</h3>
+<p>Germany has a very high concentration of SAP-run enterprises and SAP is headquartered there, so much enterprise agentic-AI work involves integrating AI with SAP processes and data. Interviews probe building agents that work safely with SAP systems rather than greenfield AI.</p>
+
+<h3>What are SAP Joule and Joule Studio, and how current should my knowledge be?</h3>
+<p>Joule is SAP&rsquo;s embedded generative-AI assistant; SAP has described tooling (Joule Studio / SAP Build context) for building and extending AI skills/agents. Capabilities evolve fast &mdash; verify exact features and availability against SAP&rsquo;s official docs, and say when a capability is uncertain.</p>
+
+<h3>What do MCP and A2A have to do with SAP agent interviews?</h3>
+<p>MCP standardizes agent tool/data access; A2A concerns agents communicating across systems. Discuss them as architecture options where appropriate; don&rsquo;t assert a specific SAP product supports a specific protocol unless you can verify it.</p>
+
+<h3>How does Interview Proxy Germany preparation work?</h3>
+<p>You share the role, stack, format and language; an engineer who works on enterprise agent architecture maps the rounds, runs mock SAP-integration sessions in your stack, reviews how you explain your projects, and closes gaps. You still perform in the real interview yourself.</p>
+
+<h3>Is it available remotely, in German or English?</h3>
+<p>Yes &mdash; remote over video/screen share, aligned to CET, coordinated for German- or English-language interviews, covering Berlin, Munich, Frankfurt, Hamburg and remote-first employers. No legitimate service guarantees an offer.</p>

@@ -1,0 +1,173 @@
+<p>If you are interviewing for an agentic-AI role at a Canadian bank, insurer or large enterprise, you will notice the questions have a different center of gravity than the ones you read about from US startups. A Silicon Valley interview might ask how you&rsquo;d scale agents to millions of tasks. A Toronto bank asks something quieter and harder: <em>&ldquo;This agent is going to touch a customer&rsquo;s financial records. Convince me it can only see what it&rsquo;s allowed to, that it won&rsquo;t act on a guess, and that we can prove afterward exactly what it did and why.&rdquo;</em> That shift &mdash; from capability to <strong>accountability</strong> &mdash; is the whole character of Canadian enterprise agentic interviews, and it is what this guide prepares you for.</p>
+
+<p>This is a technical interview guide for engineers targeting enterprise and banking agentic-AI roles in Canada &mdash; Agentic AI Engineer, AI Engineer, Azure AI Engineer and AI Architect loops at institutions where data is regulated and auditable. It walks through one substantial scenario the way a Canadian interviewer actually pushes on it &mdash; a financial-services RAG agent &mdash; and shows where <a href="/proxy-interview-canada/">Interview Proxy Canada</a> preparation fits. For the Canadian AI employer landscape and job-search side, our guide to <a href="/ai-ml-engineer-jobs-canada/">AI/ML engineer jobs in Canada</a> is the companion; this piece is purely about the interview.</p>
+
+<div style="margin:1.75rem 0;padding:1.25rem 1.4rem;border:1px solid rgba(0,223,130,0.28);border-left:4px solid var(--pts-accent);border-radius:10px;background:rgba(0,223,130,0.05)">
+  <p style="margin:0 0 0.5rem;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:700;color:var(--pts-forest)">The Canadian emphasis in one line</p>
+  <p style="margin:0;font-size:0.95rem">US agentic interviews optimize for <em>scale</em>; Canadian banking interviews optimize for <strong>authorized access, human approval, evidence validation and complete audit trails</strong>. Design for accountability first and the scale questions get easier. <a href="/proxy-interview-canada/">Interview Proxy Canada</a> runs mock rounds in exactly this register.</p>
+</div>
+
+<p style="font-size:0.9rem;color:var(--pts-text-subtle)"><em>Published 17 November 2026. Roughly a 12-minute read.</em></p>
+
+<hr>
+
+<h2 id="contents">What this guide covers</h2>
+<ul>
+  <li><a href="#why">Why Canadian enterprise interviews center on controlled data</a></li>
+  <li><a href="#prompt">The scenario, as a Canadian interviewer asks it</a></li>
+  <li><a href="#identity">Step 1 &mdash; identity, access and the authorization boundary</a></li>
+  <li><a href="#retrieval">Step 2 &mdash; retrieval and evidence validation</a></li>
+  <li><a href="#approval">Step 3 &mdash; human approval for sensitive actions</a></li>
+  <li><a href="#audit">Step 4 &mdash; the audit trail as a design requirement</a></li>
+  <li><a href="#failure">Step 5 &mdash; failure paths in a regulated system</a></li>
+  <li><a href="#followups">Follow-up questions to expect</a></li>
+  <li><a href="#prep">How Interview Proxy Canada preparation works</a></li>
+  <li><a href="#faq">Frequently asked questions</a></li>
+</ul>
+
+<hr>
+
+<h2 id="why">Why Canadian enterprise interviews center on controlled data</h2>
+
+<p>Canadian financial institutions were deliberate adopters of production AI, and that shaped how they hire. A bank cannot deploy an agent that occasionally reads the wrong customer&rsquo;s account, or that takes an action nobody can later explain to a regulator or an internal auditor. So when these institutions interview agentic-AI engineers, they are not mainly testing whether you can make an agent <em>work</em> &mdash; they assume that &mdash; they are testing whether you instinctively build the controls that make an agent <em>deployable</em> in their environment.</p>
+
+<p>Practically, that means a Canadian enterprise interview probes four instincts. <strong>Authorization</strong>: can the agent only ever touch data the requesting user is entitled to? <strong>Evidence</strong>: does the agent ground its answers and actions in retrieved, citable sources rather than its own confidence? <strong>Human control</strong>: do sensitive or irreversible actions pause for a person? <strong>Auditability</strong>: can you reconstruct, after the fact, exactly what the agent did, saw and decided? Candidates who lead with these read as people a bank can actually hire. Those who treat them as add-ons after a clever architecture read as a risk. The same instincts underpin our <a href="/azure-agentic-ai-proxy-interview-support/">Azure agentic-AI interview track</a>, since Azure is heavily used across Canadian enterprise.</p>
+
+<hr>
+
+<h2 id="prompt">The scenario, as a Canadian interviewer asks it</h2>
+
+<div style="margin:1.5rem 0;padding:1.1rem 1.3rem;border:1px solid rgba(0,0,0,0.12);border-left:4px solid var(--pts-forest);border-radius:10px;background:rgba(0,0,0,0.02)">
+  <p style="margin:0;font-size:0.95rem"><strong>Prompt.</strong> &ldquo;A relationship manager asks, in plain language, &lsquo;Is this client eligible for a fee waiver, and if so, apply it.&rsquo; Design an agent that answers this over the bank&rsquo;s own data: it must look up the client, retrieve the relevant fee and eligibility policies, decide, and &mdash; if eligible &mdash; apply the waiver. It can only ever access clients this employee is authorized to handle. Walk me through the design, how it grounds its decision, when a human has to approve, and what we&rsquo;d see in the audit log afterward.&rdquo;</p>
+</div>
+
+<p>The trap in this prompt is to dive straight into the LLM and retrieval and treat &ldquo;authorized,&rdquo; &ldquo;approve&rdquo; and &ldquo;audit log&rdquo; as footnotes. The strong candidate inverts that: they start by asking the accountability questions. <em>Is applying a fee waiver reversible? Who is allowed to approve it and up to what amount? What&rsquo;s the source of truth for &lsquo;this employee can handle this client&rsquo;? If the policy is ambiguous, does the agent decline or escalate?</em> Those questions tell the interviewer you&rsquo;ve built for a regulated environment before.</p>
+
+<hr>
+
+<h2 id="identity">Step 1 &mdash; identity, access and the authorization boundary</h2>
+
+<p>Begin where a bank begins: identity. The agent acts <em>on behalf of</em> the relationship manager, so it must inherit &mdash; never exceed &mdash; that person&rsquo;s entitlements. State the principle plainly: <strong>the agent&rsquo;s data access is the intersection of what the task needs and what the requesting user is authorized to see.</strong> Then show how you enforce it:</p>
+
+<ul>
+  <li><strong>Authorization lives at the data/tool boundary, not in the prompt.</strong> Every retrieval tool takes the authenticated user&rsquo;s identity and filters to their entitlements server-side. A confused or manipulated agent still cannot read a client it isn&rsquo;t allowed to &mdash; because the tool refuses, not because the prompt asked nicely.</li>
+  <li><strong>Pass identity, don&rsquo;t cache privilege.</strong> The user&rsquo;s identity and scope travel with the request through the graph; the agent never holds a broad service credential that could over-read. This is the single most important thing to say in a banking interview.</li>
+  <li><strong>Least privilege per step.</strong> The lookup tool is read-only and scoped; the waiver-application tool is a separate, narrowly-permissioned write tool gated behind approval (next steps). Separating read from write is both a security and an auditability win.</li>
+  <li><strong>Tenant and segregation checks</strong> are explicit: an agent for one business line cannot reach another&rsquo;s data even if the model &ldquo;decides&rdquo; it would help.</li>
+</ul>
+
+<p>If the interviewer leans in here, they&rsquo;re checking whether you understand that in a bank, <em>the model is the least trusted component in the system.</em> Everything it can do is bounded by controls outside it.</p>
+
+<hr>
+
+<h2 id="retrieval">Step 2 &mdash; retrieval and evidence validation</h2>
+
+<p>Now the decision. A fee-waiver eligibility answer cannot be the model&rsquo;s opinion &mdash; it has to be grounded in the bank&rsquo;s actual policies and the client&rsquo;s actual data, and it has to be <em>verifiable</em>. This is agentic RAG with a validation step, and it&rsquo;s worth describing as a small pipeline:</p>
+
+<table>
+  <thead>
+    <tr><th>Stage</th><th>What happens</th><th>Why it matters in a bank</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Retrieve policy</strong></td><td>Fetch the specific, current fee/eligibility policy documents relevant to the client&rsquo;s product.</td><td>Decisions must track the policy in force, not a stale or generic version.</td></tr>
+    <tr><td><strong>Retrieve client facts</strong></td><td>Pull the authorized client records needed to test eligibility criteria.</td><td>Scoped by Step 1&rsquo;s authorization; only what the task needs.</td></tr>
+    <tr><td><strong>Reason + cite</strong></td><td>The agent maps criteria to facts and produces a decision <em>with citations</em> to the exact policy clauses and data points.</td><td>&ldquo;Eligible because clause 4.2 + balance &ge; threshold&rdquo; is auditable; &ldquo;eligible, trust me&rdquo; is not.</td></tr>
+    <tr><td><strong>Validate (verifier)</strong></td><td>A separate check confirms every claimed fact is supported by a retrieved source before the decision stands.</td><td>Catches confident hallucination &mdash; the core failure mode of ungrounded agents.</td></tr>
+  </tbody>
+</table>
+
+<p>Then the question every Canadian interviewer asks: <strong>&ldquo;How do you know retrieval is good enough?&rdquo;</strong> Have a real answer. A curated evaluation set of past eligibility cases with known outcomes; retrieval metrics (did it fetch the right policy clauses?) measured separately from decision accuracy; and monitoring for retrieval drift in production, because policies change and corpora grow stale. Our note on <a href="/blog/why-rag-retrieval-quality-drops-in-production/">why RAG retrieval quality drops in production</a> and the <a href="/rag-interview-proxy-support/">RAG Interview Proxy</a> track go deeper. Saying &ldquo;I&rsquo;d evaluate retrieval and decision accuracy separately, with a labelled set&rdquo; is what distinguishes a senior answer.</p>
+
+<div style="margin:1.75rem 0;padding:1.1rem 1.3rem;border:1px dashed rgba(0,223,130,0.4);border-radius:10px;background:rgba(0,223,130,0.04)">
+  <p style="margin:0;font-size:0.95rem"><strong>Interviewing at a Canadian bank or enterprise soon?</strong> A <a href="/proxy-interview-canada/">Live Interview Proxy</a> mock with an engineer who builds regulated-data agents will pressure-test exactly these authorization, evidence and audit answers. See <a href="/ai-ml-interview-proxy-support-canada/">AI/ML Interview Proxy Canada</a> for the full track.</p>
+</div>
+
+<hr>
+
+<h2 id="approval">Step 3 &mdash; human approval for sensitive actions</h2>
+
+<p>The agent has decided the client is eligible. Now it wants to <em>apply</em> the waiver &mdash; a write that moves money. This is where you demonstrate human-in-the-loop design, and LangGraph makes it concrete: the graph interrupts before the write node and surfaces the decision, the evidence and the proposed action to an authorized human, who approves or rejects.</p>
+
+<pre><code># The approval gate is a first-class part of the graph, not an afterthought
+graph.add_node("decide", eligibility_agent)
+graph.add_node("apply_waiver", waiver_writer)        # the sensitive write
+graph.compile(
+    checkpointer=durable_store,
+    interrupt_before=["apply_waiver"],               # pause for human sign-off
+)
+# On resume, the human's identity + decision are recorded in state -> audit.</code></pre>
+
+<p>The nuances to raise &mdash; each one scores points:</p>
+<ul>
+  <li><strong>Approval is risk-tiered.</strong> A small, reversible waiver might be auto-applied with post-hoc review; a large or irreversible one always requires sign-off. Say that you&rsquo;d make the threshold a policy input, not a hard-coded constant.</li>
+  <li><strong>The approver must see the evidence,</strong> not just &ldquo;the AI says yes.&rdquo; The decision, its citations and the action are presented together so the human can actually judge &mdash; otherwise approval is rubber-stamping.</li>
+  <li><strong>Who approved, when, and what they saw</strong> is captured in state and flows into the audit log. Approval is itself an auditable event.</li>
+  <li><strong>Timeouts and fallbacks:</strong> if no one approves within the window, the task holds or escalates &mdash; it never silently applies or silently drops.</li>
+</ul>
+
+<hr>
+
+<h2 id="audit">Step 4 &mdash; the audit trail as a design requirement</h2>
+
+<p>In a bank, the audit log is not logging you add for debugging &mdash; it is a product requirement, and treating it that way is a strong signal. State that every task produces an immutable, reconstructable record: the request and who made it, the user&rsquo;s authorization scope, which policies and client facts were retrieved (with versions), the agent&rsquo;s decision and citations, the verifier&rsquo;s result, the human approval (who/when/what-seen), the action taken with its idempotency key, and the final outcome. Given a task id, anyone &mdash; an auditor, a regulator, an incident responder &mdash; can replay exactly what happened and why.</p>
+
+<p>Two senior points to add. First, <strong>the audit trail and the agent&rsquo;s state are closely related</strong> &mdash; because you persist state at every node (checkpointing), you get most of the audit record for free, which is a nice architectural economy to point out. Second, <strong>tie it to observability</strong>: the same per-task trace that powers debugging and cost monitoring is the backbone of the audit log. One instrumented trajectory serves accountability, operations and FinOps at once.</p>
+
+<hr>
+
+<h2 id="failure">Step 5 &mdash; failure paths in a regulated system</h2>
+
+<p>Failure handling in a bank has an extra rule: <strong>when in doubt, do nothing and escalate &mdash; never guess.</strong> Walk the modes:</p>
+
+<ul>
+  <li><strong>Ambiguous or conflicting policy:</strong> the agent declines to decide and escalates to a human with the conflict surfaced. A wrong confident decision is worse than a slow one.</li>
+  <li><strong>Retrieval returns weak or no evidence:</strong> the verifier blocks; no action on unsupported grounds.</li>
+  <li><strong>Write tool times out after possibly applying:</strong> idempotency key on the waiver write makes the retry safe and prevents double-application.</li>
+  <li><strong>Authorization check fails mid-task:</strong> hard stop, logged as a denied access attempt &mdash; this is a security event, not a retry candidate.</li>
+  <li><strong>Provider/model outage:</strong> checkpointed state lets the task resume; repeated failures go to a dead-letter queue for human handling, never silent loss.</li>
+</ul>
+
+<p>The phrase to leave the interviewer with: <em>&ldquo;In a regulated system the safe default is to stop and ask a human, and the whole design makes that cheap to do.&rdquo;</em> That is the instinct these roles are hiring for, and it&rsquo;s the backbone of real <a href="/agentic-ai-rag-mlops-job-support-usa/">production agentic engineering</a>.</p>
+
+<hr>
+
+<h2 id="followups">Follow-up questions to expect</h2>
+<ul>
+  <li><strong>&ldquo;How would you prevent prompt injection from a retrieved document?&rdquo;</strong> &mdash; Treat retrieved content as untrusted; authorization stays at the tool boundary so injected instructions can&rsquo;t escalate access; the verifier checks actions against policy.</li>
+  <li><strong>&ldquo;How do you test this before it touches real accounts?&rdquo;</strong> &mdash; Offline eval on historical cases, a staging environment with synthetic/masked data, and shadow runs that propose-but-don&rsquo;t-apply before enabling writes.</li>
+  <li><strong>&ldquo;Where does Azure fit?&rdquo;</strong> &mdash; If the shop is Azure-based, map the pieces (identity, managed AI services, networking/isolation) honestly; see <a href="/azure-agentic-ai-proxy-interview-support/">Azure agentic-AI interview prep</a>.</li>
+  <li><strong>&ldquo;When would you not use an agent here?&rdquo;</strong> &mdash; If eligibility is a deterministic rules check, a plain workflow is cheaper, safer and fully auditable; use the agent for the genuinely ambiguous, language-heavy parts.</li>
+</ul>
+
+<hr>
+
+<h2 id="prep">How Interview Proxy Canada preparation works</h2>
+
+<p>The hardest part of this format is the follow-up pressure &mdash; the &ldquo;okay, but what about&hellip;&rdquo; after your first answer. <a href="/proxy-interview-canada/">Interview Proxy Canada</a> preparation gives you that: mock system-design and deep-dive rounds with an engineer who builds regulated-data agents and will push on authorization, evidence, approval and audit the way a Canadian bank&rsquo;s loop does, plus a review of how you explain your own agent projects. It is coaching and preparation &mdash; you answer for yourself in the real interview; nobody sits it for you.</p>
+
+<p>A typical engagement: share the role, stack and format; get a map of the likely rounds; a diagnostic session to find where you&rsquo;re exposed (often retrieval evaluation and approval design); then round-specific mocks timed to your interview date and Canadian time zone. Once you&rsquo;re hired, <a href="/agentic-ai-job-support/">agentic-AI job support</a> helps with delivery on a real codebase, and if the problem is getting the interview, <a href="/get-interview-scheduled-canada/">Get Interview Scheduled Canada</a> addresses discovery.</p>
+
+<div style="margin:1.75rem 0;padding:1.4rem 1.5rem;border:1px solid rgba(0,223,130,0.3);border-left:4px solid var(--pts-accent);border-radius:12px;background:rgba(0,223,130,0.06)">
+  <p style="margin:0 0 0.6rem;font-weight:700;color:var(--pts-forest);font-size:1.05rem">Have a Canadian agentic-AI interview scheduled?</p>
+  <p style="margin:0 0 0.8rem;font-size:0.95rem">Tell us the country, the role (Agentic AI / Azure AI / AI Architect), the stack (LangGraph, RAG, Azure, MCP&hellip;), the interview round and your date, time and time zone. We&rsquo;ll match you with an engineer who builds regulated-data agents and rehearse the exact format.</p>
+  <p style="margin:0;font-size:0.95rem"><strong><a href="/proxy-interview-canada/">&rarr; Book Interview Proxy Canada preparation</a></strong> &nbsp;·&nbsp; <a href="/ai-ml-interview-proxy-support-canada/">AI/ML Interview Proxy Canada</a> &nbsp;·&nbsp; <a href="/agentic-ai-interview-proxy-support/">Agentic AI Interview Proxy</a></p>
+</div>
+
+<hr>
+
+<h2 id="faq">Frequently asked questions</h2>
+
+<h3>What makes Canadian banking agentic-AI interviews different?</h3>
+<p>They center on controlled-data workflows: authorized data access, identity and access controls, retrieving and validating policy evidence, human approval for sensitive actions, and complete audit logs. The emphasis is on an agent that is safe and accountable inside a regulated institution, not just capable.</p>
+
+<h3>What is a financial-services RAG agent?</h3>
+<p>An agent that answers questions or acts over a bank&rsquo;s own data &mdash; accessing only authorized records, retrieving relevant policy, validating its decision against that evidence, requesting human sign-off before sensitive actions, and logging every step for audit.</p>
+
+<h3>Which technologies should I prepare?</h3>
+<p>LangGraph (state + human-in-the-loop interrupts), agentic RAG with retrieval evaluation, identity/access controls at the tool boundary, Azure AI (common in Canadian enterprise), MCP for standardized tool access, and observability/audit logging.</p>
+
+<h3>How does Interview Proxy Canada preparation work?</h3>
+<p>You share the role, stack and format; an engineer who builds enterprise agents maps the rounds, runs mock regulated-data scenarios in your stack, reviews how you explain your projects, and closes gaps. You still perform in the real interview yourself.</p>
+
+<h3>Is it available remotely across Canada?</h3>
+<p>Yes &mdash; delivered remotely over video/screen share, aligned to your Canadian time zone, covering Toronto, Montreal, Vancouver, Ottawa, Calgary and remote-first employers. No legitimate service guarantees an offer.</p>
