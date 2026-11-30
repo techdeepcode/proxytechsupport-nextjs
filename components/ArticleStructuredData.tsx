@@ -17,6 +17,8 @@ type Props = {
   keywords?: string;
   /** Article section label (e.g. "Interview Questions"). Defaults to "IT Job Support" for TechArticle. */
   articleSection?: string;
+  /** JSON-LD `inLanguage` value (e.g. "en-GB"). Defaults to "en-US". */
+  inLanguage?: string;
   /** FAQs to emit as an inline FAQPage schema alongside the article schema. */
   faqs?: ArticleFaq[];
 };
@@ -31,6 +33,7 @@ export default function ArticleStructuredData({
   about,
   keywords,
   articleSection,
+  inLanguage = 'en-US',
   faqs,
 }: Props) {
   const published = datePublished ? `${datePublished}T12:00:00+05:30` : undefined;
@@ -57,7 +60,7 @@ export default function ArticleStructuredData({
     },
     image: `${SITE_URL}/images/previewimg.png`,
     ...(published ? { datePublished: published, dateModified: modified ?? published } : {}),
-    inLanguage: 'en-US',
+    inLanguage,
     isAccessibleForFree: true,
     ...(keywords ? { keywords } : {}),
     ...(articleSection ? { articleSection } : {}),

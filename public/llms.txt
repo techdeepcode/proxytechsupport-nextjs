@@ -667,6 +667,10 @@
 - [Interview Services](/interviews/): Proxy interview support, get interview scheduled support, and country-specific interview assistance.
 - [Interview Questions & Answers](/interview-questions/): Real-world technical interview question sets for AI/ML, DevOps, Cloud, Java, Python, and more.
 
+## UK Professional Qualification Examination Preparation
+
+- [UK Highfield Level 4 Food Safety in Catering Exam – 50 Practice Questions and Answers](/interviews/2026-11-30-uk-highfield-level-4-food-safety-catering-exam-questions/): Independent UK professional qualification revision guide covering Highfield Level 4 Catering examination preparation, HACCP, food hygiene, food microbiology, allergen management, Natasha's Law, supplier controls, pest management, UK legislation and written-answer techniques. November 2026.
+
 ## AI Technical Lead & GenAI Interview Articles
 
 - [Healthcare AI/ML Solutions Architect Interview Questions: Bedrock, BERT, FHIR & Agentic AI](/interviews/2026-08-17-healthcare-ai-ml-solutions-architect-interview-questions-bedrock-bert-fhir-agentic-ai/): 50 real Healthcare AI/ML Solutions Architect interview questions covering BERT fine-tuning, SageMaker, FHIR, HL7, GenAI, Transformers, LoRA, drift, bias, Bedrock AgentCore and agentic AI. August 2026.

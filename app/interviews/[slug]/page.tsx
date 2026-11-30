@@ -21,7 +21,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!interview) return {};
 
   const canonical = getInterviewCanonicalUrl(interview);
-  const title = `${interview.title} | Proxy Tech Support`;
+  const title = `${interview.seoTitle ?? interview.title} | Proxy Tech Support`;
+  const ogTitle = interview.ogTitle ?? title;
+  const ogDescription = interview.ogDescription ?? interview.description;
+  const ogLocale = interview.ogLocale ?? 'en_US';
   const published = interview.date ? `${interview.date}T12:00:00.000Z` : undefined;
   const modifiedIso = interview.lastmod?.trim()
     ? `${interview.lastmod.trim()}T12:00:00.000Z`
@@ -47,19 +50,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     robots: { index: true, follow: true },
     openGraph: {
       type: 'article',
-      title,
-      description: interview.description,
+      title: ogTitle,
+      description: ogDescription,
       url: canonical,
       siteName: 'Proxy Tech Support',
-      locale: 'en_US',
+      locale: ogLocale,
       publishedTime: published,
       modifiedTime: modifiedIso ?? published,
       images: [defaultOgImage],
     },
     twitter: {
       card: 'summary_large_image',
-      title,
-      description: interview.description,
+      title: ogTitle,
+      description: ogDescription,
       images: [defaultOgImage.url],
     },
     other: {
@@ -90,6 +93,7 @@ export default async function InterviewPostPage({ params }: Props) {
         type="Article"
         keywords={interview.keywords}
         articleSection="Interview Questions"
+        inLanguage={interview.inLanguage}
         faqs={interview.faqs}
       />
       <PostLayout
