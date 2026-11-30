@@ -24,7 +24,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return {};
 
   const canonical = getCanonicalUrlForPost(post);
-  const title = `${post.title} | Proxy Tech Support`;
+  const title = `${post.seoTitle ?? post.title} | Proxy Tech Support`;
+  const ogTitle = post.ogTitle ?? title;
+  const ogDescription = post.ogDescription ?? post.description;
+  const ogLocale = post.ogLocale ?? 'en_US';
   const published = post.date ? `${post.date}T12:00:00.000Z` : undefined;
   const modified = post.lastmod ?? published;
 
@@ -45,19 +48,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     robots: { index: true, follow: true },
     openGraph: {
       type: 'article',
-      title,
-      description: post.description,
+      title: ogTitle,
+      description: ogDescription,
       url: canonical,
       siteName: 'Proxy Tech Support',
-      locale: 'en_US',
+      locale: ogLocale,
       publishedTime: published,
       modifiedTime: modified,
       images: [defaultOgImage],
     },
     twitter: {
       card: 'summary_large_image',
-      title,
-      description: post.description,
+      title: ogTitle,
+      description: ogDescription,
       images: [defaultOgImage.url],
     },
   };
@@ -93,6 +96,7 @@ export default async function SlugPage({ params }: Props) {
         url={url}
         type={isJobSupportSlug(slug) ? 'TechArticle' : 'BlogPosting'}
         about={post.about}
+        inLanguage={post.inLanguage}
         faqs={post.faqs}
       />
       <PostLayout

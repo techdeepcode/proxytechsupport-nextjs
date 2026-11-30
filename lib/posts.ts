@@ -10,6 +10,16 @@ export type PostData = {
   layout?: string;
   permalink?: string;
   keywords?: string;
+  /** Optional `<title>` override (before the " | Proxy Tech Support" suffix). Falls back to `title`. */
+  seoTitle?: string;
+  /** Optional Open Graph / Twitter title override (no suffix). Falls back to the computed page title. */
+  ogTitle?: string;
+  /** Optional Open Graph / Twitter description override. Falls back to `description`. */
+  ogDescription?: string;
+  /** Optional Open Graph locale (e.g. "en_GB"). Defaults to "en_US" for existing posts. */
+  ogLocale?: string;
+  /** Optional article language for JSON-LD inLanguage (e.g. "en-GB"). Defaults to "en-US". */
+  inLanguage?: string;
   /** Optional topic label for TechArticle `about` / `teaches` schema fields. */
   about?: string;
   /** Optional FAQs to emit as FAQPage JSON-LD alongside the article schema. */
@@ -31,6 +41,11 @@ function toPostData(): PostData[] {
     keywords: meta.keywords?.trim() ? meta.keywords : undefined,
     layout: 'blog',
     permalink: meta.permalink?.trim() ? meta.permalink.trim() : undefined,
+    seoTitle: (meta as Record<string, unknown>).seoTitle as string | undefined,
+    ogTitle: (meta as Record<string, unknown>).ogTitle as string | undefined,
+    ogDescription: (meta as Record<string, unknown>).ogDescription as string | undefined,
+    ogLocale: (meta as Record<string, unknown>).ogLocale as string | undefined,
+    inLanguage: (meta as Record<string, unknown>).inLanguage as string | undefined,
     about: (meta as Record<string, unknown>).about as string | undefined,
     faqs: (meta as Record<string, unknown>).faqs as ArticleFaq[] | undefined,
     lastmod: (meta as Record<string, unknown>).lastmod as string | undefined,
