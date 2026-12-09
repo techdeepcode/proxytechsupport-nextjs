@@ -9,6 +9,7 @@ import { allAmazonClusterPages } from './amazon';
 import { allHuggingFaceClusterPages } from './huggingface';
 import { allCompanyClusterPages } from './companies';
 import { allKubernetesClusterPages } from './kubernetes';
+import { allPrimaveraClusterPages } from './primavera';
 
 // ─── Interfaces ────────────────────────────────────────────────────────────
 
@@ -10479,4 +10480,6 @@ export const allLandingPages: LandingPageConfig[] = [
   ...allCompanyClusterPages,
   // ── Kubernetes + Agentic AI + AI Infrastructure global authority cluster (additive) ──
   ...allKubernetesClusterPages,
+  // ── Primavera P6 + Oracle Primavera Cloud + Planning / Project Controls global authority cluster (additive) ──
+  ...allPrimaveraClusterPages,
 ];

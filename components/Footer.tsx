@@ -166,6 +166,48 @@ const huggingFaceClusterLinks = [
   { label: 'Hugging Face Job Support Canada', href: '/hugging-face-proxy-job-support-canada/' },
 ];
 
+const primaveraClusterLinks = [
+  { label: 'Primavera P6 & Project Controls Hub', href: '/project-controls-proxy-support/' },
+  { label: 'Primavera P6 Proxy Support', href: '/primavera-p6-proxy-support/' },
+  { label: 'Primavera P6 Proxy Job Support', href: '/primavera-p6-proxy-job-support/' },
+  { label: 'Planning Engineer Proxy Support', href: '/planning-engineer-proxy-support/' },
+  { label: 'Project Scheduler Proxy Support', href: '/project-scheduler-proxy-support/' },
+  { label: 'Construction Scheduling', href: '/construction-scheduling-proxy-support/' },
+  { label: 'Planning & Controls Software', href: '/project-controls-software-job-support/' },
+  { label: 'Planning & Controls Roles', href: '/project-controls-roles-job-support/' },
+  { label: 'Primavera P6 Professional', href: '/primavera-p6-professional-job-support/' },
+  { label: 'Oracle Primavera Cloud', href: '/oracle-primavera-cloud-proxy-job-support/' },
+  { label: 'Deltek Acumen Fuse', href: '/deltek-acumen-fuse-job-support/' },
+  { label: 'Power BI Project Controls', href: '/power-bi-project-controls-job-support/' },
+  { label: 'Technical Knowledge Base', href: '/primavera-p6-technical-knowledge-base/' },
+  { label: 'EVM Explained', href: '/earned-value-management-evm-guide/' },
+  { label: 'DCMA 14-Point Assessment', href: '/dcma-14-point-assessment-guide/' },
+  { label: 'Critical Path Method (CPM)', href: '/critical-path-method-primavera-p6-guide/' },
+  { label: 'Schedule Recovery Support', href: '/primavera-p6-schedule-recovery-support/' },
+  { label: 'Schedule Risk Analysis', href: '/schedule-risk-analysis-proxy-support/' },
+  { label: 'Forensic Delay Analysis', href: '/forensic-delay-analysis-support/' },
+  { label: 'AI-Powered Project Controls', href: '/ai-project-controls-job-support/' },
+  { label: 'Primavera P6 Interview Support', href: '/primavera-p6-interview-proxy-support/' },
+  { label: 'Planning Engineer Interview', href: '/planning-engineer-interview-proxy-support/' },
+  { label: 'Interview Support USA', href: '/primavera-p6-interview-proxy-support-usa/' },
+  { label: 'Interview Support UK', href: '/primavera-p6-interview-proxy-support-uk/' },
+  { label: 'Interview Support Canada', href: '/primavera-p6-interview-proxy-support-canada/' },
+  { label: 'Data Centre Scheduling Interview', href: '/data-center-scheduling-interview-proxy-support/' },
+  { label: 'EPC Project Controls Interview', href: '/epc-project-controls-interview-proxy-support/' },
+  { label: 'CPM Interview Questions', href: '/critical-path-method-interview-questions/' },
+  { label: 'EVM Interview Questions', href: '/earned-value-management-interview-questions/' },
+  { label: 'Primavera P6 & Controls Training', href: '/primavera-p6-training-job-support/' },
+  { label: 'Profile Engineering', href: '/project-controls-profile-engineering/' },
+  { label: 'Candidate Marketing', href: '/project-controls-candidate-marketing/' },
+  { label: 'Get Interviews Scheduled', href: '/project-controls-get-interview-scheduled/' },
+  { label: 'Data Centre Scheduling', href: '/data-center-scheduling-job-support/' },
+  { label: 'EPC Project Scheduling', href: '/epc-project-scheduling-job-support/' },
+  { label: 'Primavera P6 Support USA', href: '/usa-primavera-p6-proxy-job-support/' },
+  { label: 'Primavera P6 Support UK', href: '/uk-primavera-p6-proxy-job-support/' },
+  { label: 'Planning Support Saudi Arabia', href: '/saudi-arabia-primavera-p6-proxy-job-support/' },
+  { label: 'Planning Support UAE', href: '/uae-primavera-p6-proxy-job-support/' },
+];
+
 const researchClusterLinks = [
   { label: 'Research Archive', href: '/research/' },
   { label: 'Autonomous AI Agent Security', href: '/autonomous-ai-agent-security/' },
@@ -415,6 +457,20 @@ export default function Footer() {
           <FooterHeading>Hugging Face &amp; LLM Engineering Job Support</FooterHeading>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.4rem' }}>
             {huggingFaceClusterLinks.map((link) => (
+              <Link key={link.href} href={link.href} className="footer-link" style={{ border: '1px solid var(--pts-footer-border)', borderRadius: 6, padding: '.2rem .55rem', fontSize: '.8rem' }}>
+                {link.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        <hr style={{ border: 0, borderTop: '1px solid var(--pts-footer-border)', margin: '0 0 2rem' }} />
+
+        {/* ── Primavera P6 & Project Controls Cluster section ────────── */}
+        <div style={{ marginBottom: '2.5rem' }}>
+          <FooterHeading>Primavera P6 &amp; Project Controls Job Support</FooterHeading>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.4rem' }}>
+            {primaveraClusterLinks.map((link) => (
               <Link key={link.href} href={link.href} className="footer-link" style={{ border: '1px solid var(--pts-footer-border)', borderRadius: 6, padding: '.2rem .55rem', fontSize: '.8rem' }}>
                 {link.label}
               </Link>

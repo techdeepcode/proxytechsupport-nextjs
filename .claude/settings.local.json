@@ -133,5 +133,8 @@
       "Bash(ls \"app/blog/[slug]\")",
       "Bash(wait)"
     ]
+  },
+  "remote": {
+    "defaultEnvironmentId": "env_01VodCJ66hkR74ALFCUEaiyg"
   }
 }

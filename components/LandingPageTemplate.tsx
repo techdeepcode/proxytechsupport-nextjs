@@ -12,6 +12,7 @@ import { allAwsClusterPages } from '@/data/aws';
 import { allAmazonClusterPages } from '@/data/amazon';
 import { allHuggingFaceClusterPages } from '@/data/huggingface';
 import { allKubernetesClusterPages, kubernetesCityBreadcrumbMap } from '@/data/kubernetes';
+import { allPrimaveraClusterPages, primaveraCityBreadcrumbMap, primaveraInterviewCityBreadcrumbMap } from '@/data/primavera';
 import { jobSupportLinks } from '@/data/navigation';
 import { WHATSAPP_ME_URL } from '@/lib/whatsapp';
 import USALegacyTrustBanner from '@/components/USALegacyTrustBanner';
@@ -122,6 +123,41 @@ function deriveBreadcrumbs(config: LandingPageConfig): BreadcrumbItem[] {
     return [home, { label: 'Kubernetes AI', href: '/kubernetes-ai-job-support/' }, { label: k8sLeaf }];
   }
 
+  // Primavera P6 + Oracle Primavera Cloud + Planning / Project Controls cluster — under the
+  // Primavera P6 & Project Controls master hub. Titles use a " | " or " — " separator, so
+  // derive a clean leaf label. City pages nest under their parent country:
+  // Home > Primavera P6 & Project Controls > Country > City.
+  if (PRIMAVERA_CLUSTER_SLUGS.has(slug)) {
+    const pvLeaf = title.split(' | ')[0].split(' — ')[0].trim();
+    const pvHub: BreadcrumbItem = { label: 'Primavera P6 & Project Controls', href: '/project-controls-proxy-support/' };
+    if (slug === 'project-controls-proxy-support') return [home, { label: 'Primavera P6 & Project Controls' }];
+
+    // Interview vertical — nest under the interview hub (interview-proxy-support + interview-questions
+    // + the technical-interview-exercises page). The get-interview-scheduled service is NOT matched.
+    if (slug === 'primavera-p6-interview-proxy-support') {
+      return [home, pvHub, { label: 'Interview Proxy Support' }];
+    }
+    const isInterview =
+      slug.includes('-interview-proxy-support') ||
+      slug.endsWith('-interview-questions') ||
+      slug === 'primavera-p6-technical-interview-exercises';
+    if (isInterview) {
+      const interviewHubCrumb: BreadcrumbItem = { label: 'Interview Proxy Support', href: '/primavera-p6-interview-proxy-support/' };
+      const icity = primaveraInterviewCityBreadcrumbMap[slug];
+      if (icity) {
+        return [home, pvHub, interviewHubCrumb, { label: icity.country, href: `/${icity.countrySlug}/` }, { label: icity.city }];
+      }
+      return [home, pvHub, interviewHubCrumb, { label: pvLeaf }];
+    }
+
+    // Job-support city pages nest under their country.
+    const cityMeta = primaveraCityBreadcrumbMap[slug];
+    if (cityMeta) {
+      return [home, pvHub, { label: cityMeta.country, href: `/${cityMeta.countrySlug}/` }, { label: cityMeta.city }];
+    }
+    return [home, pvHub, { label: pvLeaf }];
+  }
+
   // Problem / catch-all pages
   return [home, { label: 'Developer Support' }, { label: shortTitle }];
 }
@@ -147,6 +183,7 @@ const AWS_CLUSTER_SLUGS = new Set(allAwsClusterPages.map((p) => p.slug));
 const AMAZON_CLUSTER_SLUGS = new Set(allAmazonClusterPages.map((p) => p.slug));
 const HF_CLUSTER_SLUGS = new Set(allHuggingFaceClusterPages.map((p) => p.slug));
 const K8S_CLUSTER_SLUGS = new Set(allKubernetesClusterPages.map((p) => p.slug));
+const PRIMAVERA_CLUSTER_SLUGS = new Set(allPrimaveraClusterPages.map((p) => p.slug));
 // European country pages in the Kubernetes AI cluster — nested under the Europe hub in breadcrumbs.
 const K8S_EUROPE_COUNTRY_SLUGS = new Set([
   'kubernetes-ai-job-support-ireland', 'kubernetes-ai-job-support-germany', 'kubernetes-ai-job-support-netherlands',
@@ -177,6 +214,8 @@ function useLocationHeroMetricsAside(config: LandingPageConfig): boolean {
   if (HF_CLUSTER_SLUGS.has(config.slug)) return true;
   // All Kubernetes + Agentic AI + AI Infrastructure cluster landing pages — metrics aside on the right (desktop)
   if (K8S_CLUSTER_SLUGS.has(config.slug)) return true;
+  // All Primavera P6 / Project Controls cluster landing pages — metrics aside on the right (desktop)
+  if (PRIMAVERA_CLUSTER_SLUGS.has(config.slug)) return true;
   return false;
 }
 

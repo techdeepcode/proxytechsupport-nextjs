@@ -66,6 +66,14 @@ export const jobSupportLinks = [
   { label: 'Workday Payroll Job Support', href: '/workday-payroll-job-support/' },
   { label: 'Workday Integration Job Support', href: '/workday-integration-job-support/' },
   { label: 'Workday 2026R1 Release Support', href: '/workday-2026r1-release-support/' },
+  { label: 'Primavera P6 & Project Controls Hub', href: '/project-controls-proxy-support/' },
+  { label: 'Primavera P6 Proxy Job Support', href: '/primavera-p6-proxy-job-support/', hidden: true },
+  { label: 'Planning Engineer Proxy Support', href: '/planning-engineer-proxy-support/', hidden: true },
+  { label: 'Project Scheduler Proxy Support', href: '/project-scheduler-proxy-support/', hidden: true },
+  { label: 'Construction Scheduling Proxy Support', href: '/construction-scheduling-proxy-support/', hidden: true },
+  { label: 'Primavera P6 Technical Knowledge Base', href: '/primavera-p6-technical-knowledge-base/', hidden: true },
+  { label: 'AI-Powered Project Controls', href: '/ai-project-controls-job-support/', hidden: true },
+  { label: 'Primavera P6 & Controls Training', href: '/primavera-p6-training-job-support/', hidden: true },
 ];
 
 // ─── Location links (new — used in Navbar Locations dropdown + Footer) ─────
@@ -154,6 +162,8 @@ export const interviewNavLinks: NavLink[] = [
   { label: '.NET Cloud-Native Interview', href: '/dotnet-cloud-native-interview-proxy-support/' },
   { label: 'Workday Proxy Interview', href: '/workday-proxy-interview-support/' },
   { label: 'Workday HRIS Proxy Interview', href: '/workday-hris-proxy-interview-support/' },
+  { label: 'Primavera P6 & Planning Interview', href: '/primavera-p6-interview-proxy-support/' },
+  { label: 'Planning Engineer Interview', href: '/planning-engineer-interview-proxy-support/' },
   { label: 'GenAI Interview Support', href: '/genai-interview-support-guide/' },
   { label: 'Interview Questions', href: '/interview-questions/' },
 ];
