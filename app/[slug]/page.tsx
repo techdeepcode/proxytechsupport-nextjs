@@ -4,7 +4,7 @@ import { getAllPostSlugs, getPostBySlug } from '@/lib/posts';
 import { getCanonicalUrlForPost } from '@/lib/post-canonical';
 import PostLayout from '@/components/PostLayout';
 import ArticleStructuredData from '@/components/ArticleStructuredData';
-import { defaultOgImage } from '@/lib/site-seo';
+import { absoluteUrl, defaultOgImage, OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH } from '@/lib/site-seo';
 
 const isJobSupportSlug = (slug: string) =>
   slug.includes('job-support') || slug.includes('job-help');
@@ -30,6 +30,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const ogLocale = post.ogLocale ?? 'en_US';
   const published = post.date ? `${post.date}T12:00:00.000Z` : undefined;
   const modified = post.lastmod ?? published;
+  const ogImage = post.ogImage
+    ? { url: absoluteUrl(post.ogImage), width: OG_IMAGE_WIDTH, height: OG_IMAGE_HEIGHT, alt: post.ogImageAlt ?? post.title }
+    : defaultOgImage;
 
   return {
     title,
@@ -55,13 +58,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale: ogLocale,
       publishedTime: published,
       modifiedTime: modified,
-      images: [defaultOgImage],
+      images: [ogImage],
     },
     twitter: {
       card: 'summary_large_image',
       title: ogTitle,
       description: ogDescription,
-      images: [defaultOgImage.url],
+      images: [ogImage.url],
     },
   };
 }
@@ -98,6 +101,7 @@ export default async function SlugPage({ params }: Props) {
         about={post.about}
         inLanguage={post.inLanguage}
         faqs={post.faqs}
+        image={post.ogImage ? absoluteUrl(post.ogImage) : undefined}
       />
       <PostLayout
         title={post.title}

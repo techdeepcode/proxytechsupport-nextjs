@@ -26,6 +26,10 @@ export type PostData = {
   faqs?: ArticleFaq[];
   /** Override for og:article:modified_time when different from the published date. */
   lastmod?: string;
+  /** Optional article-specific OG/Twitter/JSON-LD image path (e.g. /images/blog/x-og.png, 1200x630). Falls back to the site default. */
+  ogImage?: string;
+  /** Optional alt text for `ogImage`. */
+  ogImageAlt?: string;
   /** Server Component that renders the article body (HTML/TSX). */
   Article: ComponentType;
 };
@@ -49,6 +53,8 @@ function toPostData(): PostData[] {
     about: (meta as Record<string, unknown>).about as string | undefined,
     faqs: (meta as Record<string, unknown>).faqs as ArticleFaq[] | undefined,
     lastmod: (meta as Record<string, unknown>).lastmod as string | undefined,
+    ogImage: (meta as Record<string, unknown>).ogImage as string | undefined,
+    ogImageAlt: (meta as Record<string, unknown>).ogImageAlt as string | undefined,
     Article,
   }));
 }

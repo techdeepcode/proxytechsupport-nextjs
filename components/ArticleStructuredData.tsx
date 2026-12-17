@@ -21,6 +21,8 @@ type Props = {
   inLanguage?: string;
   /** FAQs to emit as an inline FAQPage schema alongside the article schema. */
   faqs?: ArticleFaq[];
+  /** Absolute image URL for the article schema. Defaults to the site preview image. */
+  image?: string;
 };
 
 export default function ArticleStructuredData({
@@ -35,6 +37,7 @@ export default function ArticleStructuredData({
   articleSection,
   inLanguage = 'en-US',
   faqs,
+  image,
 }: Props) {
   const published = datePublished ? `${datePublished}T12:00:00+05:30` : undefined;
   const modified =
@@ -58,7 +61,7 @@ export default function ArticleStructuredData({
       url: SITE_URL,
       logo: { '@type': 'ImageObject', url: `${SITE_URL}/images/logo.png` },
     },
-    image: `${SITE_URL}/images/previewimg.png`,
+    image: image ?? `${SITE_URL}/images/previewimg.png`,
     ...(published ? { datePublished: published, dateModified: modified ?? published } : {}),
     inLanguage,
     isAccessibleForFree: true,

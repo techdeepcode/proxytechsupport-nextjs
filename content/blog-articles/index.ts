@@ -226,6 +226,9 @@ import Article_agentic_ai_interview_proxy_germany_sap_joule_2026 from './agentic
 import { meta as meta_agentic_ai_interview_proxy_germany_sap_joule_2026 } from './agentic-ai-interview-proxy-germany-sap-joule-2026/meta';
 import Article_agentic_ai_jobs_germany_sap_ai_cv_2026 from './agentic-ai-jobs-germany-sap-ai-cv-2026/Article';
 import { meta as meta_agentic_ai_jobs_germany_sap_ai_cv_2026 } from './agentic-ai-jobs-germany-sap-ai-cv-2026/meta';
+// ─── 2026 AI-Era IT Career Report Card series — Report #01 (Dec 17, 2026; additive) ──
+import Article_report_card_01_2026_it_hiring from './2026-it-hiring-report-card-interview-proxy-job-support/Article';
+import { meta as meta_report_card_01_2026_it_hiring } from './2026-it-hiring-report-card-interview-proxy-job-support/meta';
 
 export const blogArticleEntries = [
   // ── UK Highfield Level 4 Food Safety exam proxy support (commercial, Nov 2026) ──
@@ -340,4 +343,6 @@ export const blogArticleEntries = [
   { meta: meta_agentic_ai_jobs_spain_langgraph_cv_2026, Article: Article_agentic_ai_jobs_spain_langgraph_cv_2026 },
   { meta: meta_agentic_ai_interview_proxy_germany_sap_joule_2026, Article: Article_agentic_ai_interview_proxy_germany_sap_joule_2026 },
   { meta: meta_agentic_ai_jobs_germany_sap_ai_cv_2026, Article: Article_agentic_ai_jobs_germany_sap_ai_cv_2026 },
+  // ── 2026 AI-Era IT Career Report Card series: Report #01 (Dec 17, 2026) ──
+  { meta: meta_report_card_01_2026_it_hiring, Article: Article_report_card_01_2026_it_hiring },
 ] as const;
